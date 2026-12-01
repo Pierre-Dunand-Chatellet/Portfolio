@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbench, Pierre Dunand-Chatellet</title>
+  <meta name="description" content="Workbench, application Windows : on dépose un fichier ou un dossier et seuls les outils utiles restent en couleur. Conversion, détourage, redimensionnement, zip, QR code, mots de passe.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dunandchatellet.fr/workbench/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Workbench, Pierre Dunand-Chatellet">
+  <meta property="og:description" content="Workbench, application Windows : on dépose un fichier ou un dossier et seuls les outils utiles restent en couleur. Conversion, détourage, redimensionnement, zip, QR code, mots de passe.">
+  <meta property="og:url" content="https://dunandchatellet.fr/workbench/">
+  <meta property="og:image" content="https://dunandchatellet.fr/workbench/apercu.jpg?v=20261115-1">
+  <meta property="og:site_name" content="Pierre Dunand-Chatellet">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eef0f3">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="page.css?v=20261115-1">
+  <script src="/stats/compteur.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="haut"><a class="marque" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.23095081967213Q49.443 26.374 48.254 25.852Q47.065 25.330000000000002 45.325 25.330000000000002H17.311V50.85H2.8109999999999977V13.729999999999997H43.063Q47.43421951219512 13.729999999999997 51.22260975609756 14.338999999999999Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.921999999999997Q63.943000000000005 23.764 63.943000000000005 28.23Q63.943000000000005 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.22260975609756 40.874Q47.43421951219512 41.28 43.063 41.28Z"/></svg>Pierre Dunand-Chatellet</a><a href="../projets.html">Tous les projets</a></header>
+  <main id="contenu">
+    <div class="ouverture">
+      <h1>Workbench</h1>
+      <p>Une seule fenêtre pour les petites tâches qu'on fait sur des fichiers. On dépose d'abord : les outils qui s'appliquent restent en couleur dans le dock, les autres disent pourquoi.</p>
+      <div class="etiquettes"><span class="etiquette">Application Windows</span><span class="etiquette">Rust, egui, ffmpeg</span><span class="etiquette ia">Codé avec l'IA</span></div>
+    </div>
+    <img class="capture" src="accueil.jpg?v=20261115-1" alt="Workbench avec une image déposée : l'aperçu au centre et le dock d'outils en bas" width="1568" height="749">
+
+    <section>
+      <h2>L'idée</h2>
+      <p>Une seule fenêtre pour les petites tâches qu'on fait sur des fichiers, sans chercher un site ou un logiciel différent à chaque fois.</p>
+      <p>Les fichiers d'origine ne sont jamais modifiés : chaque outil écrit une nouvelle copie à côté, et aucun fichier existant n'est écrasé.</p>
+    </section>
+
+    <section class="telecharger">
+      <a class="bouton" href="https://github.com/Pierre-Dunand-Chatellet/Workbench/releases/latest/download/Workbench-windows.zip">Télécharger pour Windows</a>
+      <p class="note">Fichier .zip de 183 Mo, Windows 10 ou 11. Dézipper, puis lancer Workbench.exe : ffmpeg est inclus, rien d'autre à installer. Le modèle de détourage (176 Mo) se télécharge au premier détourage.</p>
+      <p class="note" style="grid-column:1/-1">L'exécutable n'est pas signé : Windows peut afficher « Windows a protégé votre ordinateur ». Cliquer sur Informations complémentaires, puis Exécuter quand même. <a href="https://github.com/Pierre-Dunand-Chatellet/Workbench">Code source et notes de version sur GitHub</a>. ffmpeg est distribué sous licence GPL v3 (texte joint dans le zip, sources sur <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>).</p>
+    </section>
+
+    <section>
+      <h2>Les outils du dock</h2>
+      <ul class="liste outils"><li><span class="tuile" style="background:#2D6CDF"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 12h22M22 6l6 6-6 6M30 24H8M14 18l-6 6 6 6"/></svg></span><span><b>Convertir</b> une image, une vidéo ou un son dans un autre format.</span></li><li><span class="tuile" style="background:#D94822"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><circle cx="11" cy="25" r="5.5"/><path d="M15.5 14L31 28M15.5 22L31 8"/></svg></span><span><b>Enlever le fond</b> d'une photo pour ne garder que le sujet.</span></li><li><span class="tuile" style="background:#168658"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 30V6h24M14 22L30 6M22 6h8v8"/></svg></span><span><b>Redimensionner</b> une image ou une vidéo en gardant les proportions, avec un aperçu à l'échelle.</span></li><li><span class="tuile" style="background:#853FC9"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 6v24M28 6v24M8 18h20"/></svg></span><span><b>Couper</b> : garder seulement un passage d'une vidéo ou d'un son.</span></li><li><span class="tuile" style="background:#B7790A"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="8" width="24" height="22" rx="2"/><path d="M6 14h24M15 20h6"/></svg></span><span><b>Archives</b> : voir le contenu d'un zip et l'extraire, ou créer un zip à partir de fichiers et de dossiers.</span></li><li><span class="tuile" style="background:#C82A4E"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4l12 5v9l-4 8-8 6-8-6-4-8V9z"/></svg></span><span><b>Sécurité</b> : analyse d'un dossier par Windows Defender, plus quelques signaux simples (double extension, fichier exécutable caché…). Rien n'est jamais supprimé.</span></li><li><span class="tuile" style="background:#0B8491"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><rect x="21" y="6" width="9" height="9" rx="2"/><rect x="6" y="21" width="9" height="9" rx="2"/><rect x="21" y="21" width="9" height="9" rx="2"/></svg></span><span><b>QR code</b> : un lien, un texte ou un Wi-Fi à scanner, en PNG ou en SVG.</span></li><li><span class="tuile" style="background:#4B5160"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="16" width="20" height="14" rx="2"/><path d="M12 16v-5l2-4 4-2 4 2 2 4v5"/></svg></span><span><b>Mots de passe</b> : en tirer un au hasard, à la longueur voulue.</span></li><li><span class="tuile" style="background:#7A5C3E"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 6l-3 24M25 6l-3 24M6 13h24M5 23h24"/></svg></span><span><b>Empreintes</b> : vérifier qu'un fichier téléchargé est bien celui annoncé.</span></li></ul>
+    </section>
+
+    <section>
+      <h2>Avant de déposer</h2>
+      <figure><img class="capture" src="vide.jpg?v=20261115-1" alt="Workbench vide : la zone de dépôt et les neuf outils en couleur" width="1384" height="841" loading="lazy"><figcaption>Rien de déposé : tous les outils sont disponibles.</figcaption></figure>
+    </section>
+
+    <section>
+      <h2>Sous le capot</h2>
+      <ul class="liste">
+        <li>Écrite en Rust, interface egui, sans aucune page web. La première version était en Python : le programme est passé de 164 Mo à 6 Mo.</li>
+        <li>Image, vidéo et son par ffmpeg, embarqué dans l'application : rien à installer.</li>
+        <li>Détourage par le modèle u2net, exécuté par ONNX Runtime sur l'ordinateur.</li>
+        <li>QR codes, mots de passe et empreintes sont calculés sur place : rien n'est envoyé sur internet.</li>
+        <li>Zip ouverts avec méfiance : chemins piégés refusés, plafond de 4 Go et de 10 000 éléments contre les « bombes zip », fichiers chiffrés ignorés.</li>
+        <li>19 tests automatiques : vraies conversions, zip piégés, signaux de sécurité, empreintes de référence.</li>
+        <li>Application codée avec l'IA (Claude). Les croquis de l'interface, le choix des outils et les arbitrages sont les miens.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pied"><a class="marque" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.23095081967213Q49.443 26.374 48.254 25.852Q47.065 25.330000000000002 45.325 25.330000000000002H17.311V50.85H2.8109999999999977V13.729999999999997H43.063Q47.43421951219512 13.729999999999997 51.22260975609756 14.338999999999999Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.921999999999997Q63.943000000000005 23.764 63.943000000000005 28.23Q63.943000000000005 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.22260975609756 40.874Q47.43421951219512 41.28 43.063 41.28Z"/></svg>Un projet de Pierre Dunand-Chatellet</a><a href="../mentions-legales.html">Mentions légales</a><a href="../projets.html">Tous les projets</a></footer>
+</body>
+</html>
