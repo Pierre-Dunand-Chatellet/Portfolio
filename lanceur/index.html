@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanceur, tous tes jeux Steam et Epic dans une seule fenêtre</title>
+  <meta name="description" content="Lanceur est une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam dans une seule fenêtre (et, sous Windows, ceux d'Epic Games, Roblox et Minecraft) : tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dunandchatellet.fr/lanceur/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lanceur, tous tes jeux Steam et Epic dans une seule fenêtre">
+  <meta property="og:description" content="Une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam, et sous Windows ceux d'Epic Games, Roblox et Minecraft. Tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
+  <meta property="og:url" content="https://dunandchatellet.fr/lanceur/">
+  <meta property="og:image" content="https://dunandchatellet.fr/lanceur/apercu.jpg?v=20261115-2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La fenêtre de Lanceur : un jeu en grand avec son bouton Jouer, puis les pochettes des jeux installés.">
+  <meta property="og:site_name" content="Pierre Dunand-Chatellet">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1012">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261130-1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lanceur","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux, macOS 11","description":"Une seule fenêtre pour lancer ses jeux Steam, et sous Windows ceux d'Epic Games, Roblox et Minecraft.","downloadUrl":"https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-windows.zip","installUrl":"https://dunandchatellet.fr/lanceur/#installer","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Pierre Dunand-Chatellet","url":"https://dunandchatellet.fr/"}}
+  </script>
+  <script src="/stats/compteur.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="haut conteneur">
+    <a class="logo" href="./" aria-label="Lanceur, haut de la page"><img src="logo.svg" alt="" width="34" height="34">Lanceur</a>
+    <nav aria-label="Principale">
+      <a class="lien-nav" href="#fonctions">Fonctionnalités</a>
+      <a class="lien-nav" href="#installer">Installer</a>
+      <a class="lien-nav" href="#questions">Questions</a>
+      <a class="lien-nav" href="https://github.com/Pierre-Dunand-Chatellet/Lanceur" rel="noreferrer">Code source</a>
+      <a class="bouton bouton-petit" href="#telecharger">Télécharger</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero conteneur" aria-labelledby="titre-hero">
+      <h1 id="titre-hero" class="entree" style="--i:0">Tous tes jeux, une seule fenêtre.</h1>
+      <p class="chapo entree" style="--i:1">Lanceur réunit tes jeux Steam dans une seule fenêtre, avec ceux d'Epic Games, Roblox et Minecraft sous Windows. Tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.</p>
+      <div class="actions entree" style="--i:2" id="telecharger">
+        <a class="bouton" href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-windows.zip" data-telechargement>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+          <span data-libelle>Télécharger pour Windows</span>
+        </a>
+        <a class="lien-second" href="#fonctions">Voir ce qu'il fait</a>
+      </div>
+      <p class="systemes entree" style="--i:3">Aussi pour <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-windows.zip" data-os="windows">Windows (3 Mo)</a>, <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-linux-x86_64.tar.gz" data-os="linux">Linux (4 Mo)</a> et <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-macos.zip" data-os="macos">macOS (8 Mo)</a>.</p>
+      <p class="petit entree" style="--i:3">Gratuit, rien à installer. Windows 10 et 11, Linux, macOS 11 et plus. Application codée avec l'IA.</p>
+      <div class="ailleurs" id="ailleurs" hidden>
+        <p data-texte></p>
+        <button class="bouton-texte" type="button" data-partage hidden>Envoyer le lien à mon PC</button>
+      </div>
+
+      <button class="zoom fenetre entree" style="--i:5" type="button" data-zoom aria-label="Agrandir la capture de la fenêtre de Lanceur">
+        <img class="hero-img" src="ecrans/hero.webp" width="1296" height="839" alt="La fenêtre de Lanceur : un jeu en grand avec son bouton Jouer, puis les pochettes des jeux installés.">
+      </button>
+    </section>
+
+    <div class="bande">
+      <div class="conteneur">
+        <p class="sources">Il trouve tout seul <strong>Steam</strong> et la <strong>Famille Steam</strong>, et sous Windows aussi <strong>Epic Games</strong>, <strong>Roblox</strong> et <strong>Minecraft</strong>. Pour le reste, tu ajoutes un programme à la main.</p>
+
+        <div id="fonctions"></div>
+        <section class="rang" aria-labelledby="t-recherche">
+          <div class="texte">
+            <h2 id="t-recherche">Tape, Entrée, ça joue.</h2>
+            <p>Pas besoin de cliquer dans la recherche : tu tapes directement, le nom d'un jeu ou juste son début. Les flèches choisissent une pochette, Entrée la lance, Échap efface.</p>
+          </div>
+          <button class="zoom fenetre" type="button" data-zoom aria-label="Agrandir la capture de la recherche"><img src="ecrans/recherche.webp" width="1000" height="680" loading="lazy" alt="Recherche « sp » : les trois jeux Spider-Man s'affichent, puis deux jeux à installer."></button>
+        </section>
+
+        <section class="rang inverse" aria-labelledby="t-famille">
+          <div class="texte">
+            <h2 id="t-famille">Tes jeux d'un côté, ceux de la famille de l'autre.</h2>
+            <p>Avec le partage familial de Steam, ta bibliothèque et celle qu'on te prête se mélangent. Range tes jeux dans une collection Steam : Lanceur garde ceux-là dans « Steam » et met le reste dans « Famille Steam ». Les jeux installés passent avant ceux à installer.</p>
+          </div>
+          <button class="zoom fenetre" type="button" data-zoom aria-label="Agrandir la capture de l'onglet Famille Steam"><img src="ecrans/famille.webp" width="1000" height="680" loading="lazy" alt="L'onglet Famille Steam : un jeu en vedette, puis les jeux de la famille déjà installés."></button>
+        </section>
+
+        <section class="rang" aria-labelledby="t-epic">
+          <div class="texte">
+            <h2 id="t-epic">Epic Games au même endroit.</h2>
+            <p>Fortnite, Rocket League et le reste de ta bibliothèque Epic sont à côté des jeux Steam. Lanceur demande à Epic de lancer le jeu : Epic s'ouvre tout seul en arrière-plan si besoin. Cette partie marche sous Windows : Epic n'a pas de lanceur pour Linux, et je n'ai pas pu la vérifier sur Mac.</p>
+          </div>
+          <button class="zoom fenetre" type="button" data-zoom aria-label="Agrandir la capture de l'onglet Epic"><img src="ecrans/epic.webp" width="1000" height="680" loading="lazy" alt="L'onglet Epic : deux jeux installés, puis les jeux Epic à installer."></button>
+        </section>
+
+        <section class="rang inverse" aria-labelledby="t-profil">
+          <div class="texte">
+            <h2 id="t-profil">Ton temps de jeu, sans ouvrir Steam.</h2>
+            <p>Heures par jeu, jeux les plus joués, derniers lancés, place prise sur le disque : tout est lu dans les fichiers de ton PC. Epic ne garde pas le temps de jeu sur le PC, seuls les jeux Steam sont comptés.</p>
+          </div>
+          <button class="zoom fenetre" type="button" data-zoom aria-label="Agrandir la capture de l'onglet Profil"><img src="ecrans/profil.webp" width="1000" height="680" loading="lazy" alt="L'onglet Profil : les heures de jeu, le nombre de jeux et les cinq jeux les plus joués."></button>
+        </section>
+      </div>
+    </div>
+
+    <section class="conteneur bloc" id="systemes" aria-labelledby="t-os">
+      <h2 id="t-os">Aussi sur Linux et sur Mac.</h2>
+      <p class="intro">Mêmes onglets, même recherche, même profil. Ces captures viennent d'ordinateurs virtuels, avec un faux dossier Steam : les jeux et leurs pochettes sont inventés.</p>
+      <div class="duo">
+        <figure>
+          <button class="zoom fenetre" type="button" data-zoom aria-label="Agrandir la capture sous Linux"><img src="ecrans/linux.webp" width="1102" height="745" loading="lazy" alt="Lanceur sous Linux : un jeu en vedette, puis les jeux installés."></button>
+          <figcaption>Linux</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom fenetre" type="button" data-zoom aria-label="Agrandir la capture sous macOS"><img src="ecrans/macos.webp" width="1024" height="768" loading="lazy" alt="Lanceur sous macOS : un jeu en vedette, puis les jeux installés."></button>
+          <figcaption>macOS</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="conteneur bloc" aria-labelledby="t-aussi">
+      <h2 id="t-aussi">Et aussi</h2>
+      <dl class="liste-faits">
+        <div><dt>Clic droit</dt><dd>Lancer, mettre en favori, ouvrir le dossier du jeu, voir sa page dans le magasin, changer la pochette, masquer, désinstaller (Steam).</dd></div>
+        <div><dt>Trois tris</dt><dd>Par nom, par jeux récents ou par temps de jeu.</dd></div>
+        <div><dt>Tes propres jeux</dt><dd>Ajoute à la main un programme ou un raccourci (.exe, .app ou .desktop selon le système) : GOG, EA, Ubisoft, Battle.net, un jeu sans boutique.</dd></div>
+        <div><dt>Ta pochette</dt><dd>Celles de Steam et d'Epic par défaut, ou une image de ton choix pour un jeu précis.</dd></div>
+        <div><dt>Au lancement d'un jeu</dt><dd>La fenêtre reste ouverte, se réduit ou se ferme, au choix.</dd></div>
+        <div><dt>À jour tout seul</dt><dd>Il relit tes bibliothèques quand tu reviens dans la fenêtre, ou avec F5.</dd></div>
+        <div><dt>À ta façon</dt><dd>Taille des pochettes réglable, deux couleurs d'accent, taille de la fenêtre retenue.</dd></div>
+        <div><dt>Jeux masqués</dt><dd>Un jeu qui t'encombre disparaît de la liste, et revient avec le filtre « Masqués ».</dd></div>
+      </dl>
+    </section>
+
+    <section class="conteneur bloc" aria-labelledby="t-leger">
+      <h2 id="t-leger">Léger, et il reste chez toi.</h2>
+      <dl class="liste-faits">
+        <div><dt>Quelques Mo</dt><dd>6 Mo sous Windows, 8 Mo sous Linux, 17 Mo sous macOS (où le fichier contient les deux types de processeurs). Il ne dépend que du système : tu dézippes, tu lances, rien à installer.</dd></div>
+        <div><dt>Une demi-seconde</dt><dd>C'est le temps que prend la fenêtre à s'ouvrir sur mon PC Windows. Environ 150 Mo de mémoire, aucun processeur au repos : la plus grande part vient du pilote graphique, pas de l'application.</dd></div>
+        <div><dt>Aucun compte à créer</dt><dd>Pas de clé d'API, pas de mot de passe : il lit les fichiers de Steam et d'Epic qui sont déjà sur ton PC.</dd></div>
+        <div><dt>Rien ne sort du PC</dt><dd>Le seul accès à Internet sert à télécharger les pochettes, depuis les serveurs d'images de Steam et d'Epic.</dd></div>
+        <div><dt>Il ne remplace pas Steam</dt><dd>Il leur demande de lancer le jeu, comme le ferait un raccourci du Bureau. Steam ou Epic doit pouvoir s'ouvrir.</dd></div>
+        <div><dt>Écrit en Rust</dt><dd>Avec la bibliothèque egui, dessinée en direct : pas de navigateur caché dans l'application. Le même code sert aux trois systèmes.</dd></div>
+      </dl>
+    </section>
+
+    <section class="conteneur bloc" id="installer" aria-labelledby="t-installer">
+      <h2 id="t-installer">Installer, en trois gestes.</h2>
+
+      <h3 class="systeme" id="os-windows">Windows</h3>
+      <ol class="etapes">
+        <li><div><strong>Télécharge le zip</strong> et dézippe-le où tu veux.</div></li>
+        <li><div><strong>Double-clique sur Lanceur.exe.</strong> Il faut Steam ou Epic Games sur le PC, lancé au moins une fois.</div></li>
+        <li><div><strong>Si Windows dit « Windows a protégé votre ordinateur »</strong>, clique sur « Informations complémentaires », puis « Exécuter quand même ».</div></li>
+      </ol>
+      <p class="note">L'application n'est pas signée : un certificat de signature coûte cher. Ton antivirus peut aussi la signaler à tort, parce qu'elle lance curl et PowerShell pour télécharger les pochettes et ouvrir la boîte de choix de fichier. Pour tout enlever, supprime Lanceur.exe et les deux dossiers « Lanceur » dans %APPDATA% et %LOCALAPPDATA%.</p>
+
+      <h3 class="systeme" id="os-linux">Linux</h3>
+      <ol class="etapes">
+        <li><div><strong>Télécharge l'archive</strong> (.tar.gz) et extrais-la où tu veux.</div></li>
+        <li><div><strong>Lance « Lanceur »</strong> (double-clic, ou ./Lanceur dans un terminal). Il faut Steam, lancé au moins une fois.</div></li>
+        <li><div><strong>Pour l'avoir dans le menu des applications</strong>, lance ./installer.sh : il s'installe pour ton compte seulement, sans droits administrateur.</div></li>
+      </ol>
+      <p class="note">Il cherche Steam dans ~/.steam/steam, ~/.local/share/Steam, puis dans les versions Flatpak et Snap. Pour « Changer la pochette » et « Ajouter un jeu », il faut zenity ou kdialog (par exemple : sudo apt install zenity). Réglages dans ~/.config/Lanceur, pochettes dans ~/.cache/Lanceur.</p>
+
+      <h3 class="systeme" id="os-macos">macOS</h3>
+      <ol class="etapes">
+        <li><div><strong>Télécharge le zip</strong>, dézippe-le et glisse Lanceur dans le dossier Applications.</div></li>
+        <li><div><strong>Au premier lancement, macOS refuse</strong> d'ouvrir une application qui n'est pas signée par Apple : fais un clic droit sur Lanceur, « Ouvrir », puis « Ouvrir ».</div></li>
+        <li><div><strong>Il faut Steam</strong>, lancé au moins une fois. Ça marche sur les Mac Apple Silicon et Intel, macOS 11 ou plus récent.</div></li>
+      </ol>
+      <p class="note">Une signature Apple coûte 99 $ par an, je ne l'ai pas. Si le clic droit ne suffit pas : xattr -dr com.apple.quarantine /Applications/Lanceur.app dans le Terminal. Réglages dans ~/Library/Application Support/Lanceur, pochettes dans ~/Library/Caches/Lanceur.</p>
+    </section>
+
+    <section class="conteneur bloc" aria-labelledby="t-limites">
+      <h2 id="t-limites">Ce qu'il ne fait pas.</h2>
+      <ul class="limites">
+        <li>Il marche sous Windows 10 et 11, Linux (processeurs x86_64) et macOS 11 ou plus récent. Pas sur téléphone.</li>
+        <li>Les versions Linux et Mac, je ne les ai essayées que sur des ordinateurs virtuels, avec un faux dossier Steam : pas avec un vrai Steam sous Linux, ni sur un vrai Mac. Si quelque chose ne marche pas chez toi, dis-le moi sur GitHub.</li>
+        <li>Epic Games, Roblox et Minecraft sont trouvés tout seuls sous Windows. Sous Mac, Roblox et Minecraft le sont s'ils sont dans Applications, mais je n'ai pas pu le vérifier. Sous Linux il n'y a pas d'onglet Epic : Epic n'y a pas de lanceur.</li>
+        <li>Epic ne garde pas le temps de jeu sur le PC : il n'y en a que pour les jeux Steam.</li>
+        <li>La liste « à installer » d'Epic vient du cache du lanceur Epic. Elle peut contenir des jeux que tu ne possèdes pas.</li>
+        <li>GOG, EA, Ubisoft et Battle.net ne sont pas détectés tout seuls : tu ajoutes leurs jeux à la main.</li>
+        <li>Sous Windows, je ne l'ai essayé que sur mon PC.</li>
+      </ul>
+    </section>
+
+    <section class="conteneur bloc" id="questions" aria-labelledby="t-questions">
+      <h2 id="t-questions">Questions.</h2>
+      <div class="faq">
+        <details>
+          <summary>Comment séparer mes jeux de ceux de ma famille ?</summary>
+          <p>Steam ne dit pas, dans ses fichiers, quels jeux sont les tiens. Dans Steam, fais un clic droit sur un jeu, « Ajouter à », « nouvelle collection », et mets tes jeux dedans. Puis, dans Lanceur, ouvre l'onglet Profil et choisis cette collection dans « Collection Steam qui contient mes jeux ». Sans collection, tout reste dans « Steam ».</p>
+        </details>
+        <details>
+          <summary>Un jeu n'apparaît pas, que faire ?</summary>
+          <p>Appuie sur F5 pour relire les bibliothèques. Steam doit avoir été lancé au moins une fois et avoir fini de démarrer. Si le jeu vient d'une autre boutique, ajoute-le avec « Ajouter un jeu » dans l'onglet Profil.</p>
+        </details>
+        <details>
+          <summary>Pourquoi Windows ou mon antivirus s'inquiète-t-il ?</summary>
+          <p>Le fichier n'est pas signé, et Windows se méfie de tout programme qu'il ne connaît pas encore. Le code est public sur GitHub, tu peux le lire, et l'application ne fait que lire les fichiers de Steam et d'Epic et télécharger des pochettes.</p>
+        </details>
+        <details>
+          <summary>Où sont mes réglages ?</summary>
+          <p>Dans un fichier state.json : sous Windows %APPDATA%\Lanceur, sous Linux ~/.config/Lanceur, sous macOS ~/Library/Application Support/Lanceur. Les pochettes téléchargées sont dans %LOCALAPPDATA%\Lanceur\covers sous Windows, ~/.cache/Lanceur/covers sous Linux et ~/Library/Caches/Lanceur/covers sous macOS.</p>
+        </details>
+        <details>
+          <summary>macOS dit que l'application ne peut pas être ouverte, que faire ?</summary>
+          <p>macOS bloque toute application qui n'est pas signée par Apple. Fais un clic droit sur Lanceur, « Ouvrir », puis « Ouvrir » dans la fenêtre qui s'affiche : il suffit de le faire une fois. Sinon, dans le Terminal : xattr -dr com.apple.quarantine /Applications/Lanceur.app.</p>
+        </details>
+        <details>
+          <summary>Pourquoi il n'y a pas d'onglet Epic sous Linux ?</summary>
+          <p>Epic Games n'a pas de lanceur pour Linux : il n'y a donc pas de fichiers à lire. Les jeux Epic lancés par d'autres outils (Heroic, par exemple) ne sont pas encore pris en charge. Tu peux les ajouter à la main depuis l'onglet Profil.</p>
+        </details>
+        <details>
+          <summary>Ça remplace Steam et Epic ?</summary>
+          <p>Non. Lanceur lit leurs fichiers pour dresser la liste, puis leur demande de lancer le jeu. Steam ou Epic s'ouvre tout seul en arrière-plan quand le jeu en a besoin.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="conteneur bloc qui" aria-labelledby="t-qui">
+      <h2 id="t-qui">Qui l'a fait.</h2>
+      <p>Lanceur est une application <strong>codée avec l'IA</strong> (Claude) : je ne programme pas en Rust. Les versions Linux et Mac sont compilées automatiquement par GitHub. Le besoin, les couleurs, la séparation des jeux entre « à moi » et « famille » et les essais sur ma propre bibliothèque sont de moi. Je l'ai voulu pour ne plus ouvrir la fenêtre de chaque boutique avant de jouer.</p>
+      <p>Je m'appelle Pierre, je suis en Terminale NSI. <a href="../fiches/lanceur.html">Comment je l'ai fait</a>, ou le <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur" rel="noreferrer">code source et les notes de version</a> sur GitHub.</p>
+    </section>
+
+    <section class="conteneur fin" aria-labelledby="t-fin">
+      <h2 id="t-fin">Un petit programme.<br>Aucun compte à créer.</h2>
+      <a class="bouton" href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-windows.zip" data-telechargement>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+        <span data-libelle>Télécharger pour Windows</span>
+      </a>
+      <p class="systemes">Aussi pour <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-windows.zip" data-os="windows">Windows</a>, <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-linux-x86_64.tar.gz" data-os="linux">Linux</a> et <a href="https://github.com/Pierre-Dunand-Chatellet/Lanceur/releases/latest/download/Lanceur-macos.zip" data-os="macos">macOS</a>.</p>
+      <p class="petit">Gratuit. Le fichier LISEZMOI.txt de l'archive explique tout.</p>
+    </section>
+  </main>
+
+  <footer class="pied conteneur">
+    <a class="marque-p" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.231Q49.443 26.374 48.254 25.852Q47.065 25.33 45.325 25.33H17.311V50.85H2.811V13.73H43.063Q47.434 13.73 51.223 14.339Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.922Q63.943 23.764 63.943 28.23Q63.943 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.223 40.874Q47.434 41.28 43.063 41.28Z"/></svg>Un projet de Pierre Dunand-Chatellet</a>
+    <a href="../projets.html">Tous les projets</a>
+    <a href="../mentions-legales.html">Mentions légales</a>
+  </footer>
+
+  <dialog class="agrandi" id="agrandi" aria-label="Capture agrandie">
+    <form method="dialog"><button class="fermer" aria-label="Fermer la capture">Fermer</button></form>
+    <div class="cadre"></div>
+  </dialog>
+
+  <script src="site.js?v=20261115-3" defer></script>
+</body>
+</html>
