@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur de moyenne, comment je l&#x27;ai fait, Pierre Dunand-Chatellet</title>
+  <meta name="description" content="Ma moyenne au bac avec les coefficients de 2027, et la note qu&#x27;il me reste à avoir pour atteindre un objectif.">
+  <meta name="author" content="Pierre Dunand-Chatellet">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://dunandchatellet.fr/fiches/simulateur.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulateur de moyenne, comment je l&#x27;ai fait, Pierre Dunand-Chatellet">
+  <meta property="og:description" content="Ma moyenne au bac avec les coefficients de 2027, et la note qu&#x27;il me reste à avoir pour atteindre un objectif.">
+  <meta property="og:url" content="https://dunandchatellet.fr/fiches/simulateur.html">
+  <meta property="og:image" content="https://dunandchatellet.fr/simulateur/apercu.jpg?v=20261116-1">
+  <meta property="og:site_name" content="Pierre Dunand-Chatellet">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../image/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../image/favicon-32.png">
+  <link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
+  <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css?v=20261114-1">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="conteneur entete">
+    <a class="marque" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.23095081967213Q49.443 26.374 48.254 25.852Q47.065 25.330000000000002 45.325 25.330000000000002H17.311V50.85H2.8109999999999977V13.729999999999997H43.063Q47.43421951219512 13.729999999999997 51.22260975609756 14.338999999999999Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.921999999999997Q63.943000000000005 23.764 63.943000000000005 28.23Q63.943000000000005 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.22260975609756 40.874Q47.43421951219512 41.28 43.063 41.28Z"/></svg>Pierre Dunand-Chatellet</a>
+    <nav aria-label="Navigation principale"><a href="../projets.html" aria-current="page">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <section class="conteneur titre-page">
+      <a class="retour" href="../projets.html">Tous les projets</a>
+      <h1>Simulateur de moyenne, comment je l'ai fait</h1>
+      <p>Ma moyenne au bac avec les coefficients de 2027, et la note qu'il me reste à avoir pour atteindre un objectif.</p>
+    </section>
+    <section class="conteneur fiche-ecrans">
+      <div class="ecrans"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>dunandchatellet.fr/simulateur/</span></div><img src="../image/ecrans/simulateur-ordi.webp?v=20261212-2" alt="Simulateur de moyenne sur ordinateur" width="1440" height="900" loading="eager"></div><div class="telephone"><img src="../image/ecrans/simulateur-tel.webp?v=20261212-2" alt="Simulateur de moyenne sur téléphone" width="780" height="1688" loading="eager"></div></div>
+      <div class="scene-texte"><div class="etiquettes"><span class="etiquette">HTML / CSS / JS</span><span class="etiquette moi">Écrit par moi</span></div><div class="acces"><a class="bouton" href="../simulateur/index.html">Ouvrir le simulateur</a><a class="lien" href="https://github.com/Pierre-Dunand-Chatellet/Simulateur-de-moyenne" rel="noreferrer">Code source</a></div></div>
+    </section>
+      <section class="conteneur fiche-bloc"><h2>En bref</h2><div><p><strong>Ma moyenne au bac avec les coefficients de 2027, et la note qu'il me reste à avoir pour atteindre un objectif.</strong></p></div></section>
+      <section class="conteneur fiche-bloc"><h2>Auteur</h2><div><p><strong>Écrit par moi,</strong> en HTML, CSS et JavaScript.</p></div></section>
+      <section class="conteneur fiche-bloc"><h2>Le problème</h2><div><p>Je passe le bac en 2027 et je voulais calculer ma moyenne sans tableur, mais surtout répondre à l'autre question : combien me faut-il aux épreuves qui restent ?</p></div></section>
+      <section class="conteneur fiche-bloc"><h2>Mon rôle</h2><div><p>J'ai posé le calcul, rassemblé les coefficients et écrit la première version. Un ami l'a essayée, et ses retours ont donné les curseurs et les matières à privilégier.</p></div></section>
+      <section class="conteneur fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Faire le calcul à l'envers.</strong> Je pars de l'objectif, je retire les points déjà acquis et je divise par les coefficients restants.</li><li><strong>Dire quand c'est impossible.</strong> S'il faut plus de 20, la page l'annonce au lieu d'afficher une note absurde. Pareil quand l'objectif est déjà atteint.</li><li><strong>Des matières à privilégier.</strong> On leur demande jusqu'à 5 points de plus que les autres. Elles s'arrêtent à 20, et le reste est reporté ailleurs.</li><li><strong>Tout reste dans le navigateur.</strong> Les notes sont gardées sur l'appareil. Pas de compte, rien n'est envoyé.</li></ul></div></section>
+      <section class="conteneur fiche-bloc"><h2>Résultat</h2><div><p>La grille du bac général 2027 se charge en un clic, avec le grand oral à 8 et l'épreuve anticipée de maths à 2. La moyenne et la mention suivent chaque note.</p></div></section>
+      <section class="conteneur fiche-bloc"><h2>Limites</h2><div><p>Les options ne sont pas comptées d'office, il faut les ajouter à la main et vérifier les coefficients avec le lycée. « Tout effacer » agit tout de suite, sans retour en arrière.</p></div></section>
+      <section class="conteneur fiche-bloc"><h2>Crédits</h2><div><p>Aucune bibliothèque. Polices libres hébergées sur le serveur.</p></div></section>
+    <div class="conteneur fiche-fin"></div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span>© 2026 Pierre Dunand-Chatellet, Doussard</span>
+      <a href="../mentions-legales.html">Mentions légales</a>
+      <a href="https://github.com/Pierre-Dunand-Chatellet" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
