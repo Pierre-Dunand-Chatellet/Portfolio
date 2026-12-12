@@ -10,6 +10,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^extremites/extremites\.html$ https://dunandchatellet.fr/projets.html#python [R=301,L,NE]
   RewriteRule ^(NexaWeb|conecly)(/.*)?$ https://dunandchatellet.fr/projets.html [R=301,L,NC]
   RewriteRule ^cercle(/.*)?$ https://dunandchatellet.fr/loop$1 [R=308,L]
+  RewriteRule ^lanceur(/.*)?$ https://dunandchatellet.fr/vrac/ [R=301,L,NC]
+  RewriteRule ^fiches/lanceur\.html$ https://dunandchatellet.fr/fiches/vrac.html [R=301,L]
   RewriteRule ^Trak/?$ https://dunandchatellet.fr/Trak/trak.html [R=301,L]
   RewriteRule ^fiches/?$ https://dunandchatellet.fr/projets.html [R=301,L]
   RewriteRule ^EliteGear/?$ https://dunandchatellet.fr/EliteGear/EliteGear.html [R=301,L]
