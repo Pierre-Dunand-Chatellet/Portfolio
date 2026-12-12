@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Vrac">
+  <title>Vrac</title>
+  <rect width="512" height="512" rx="112" fill="#ff4b1f"/>
+  <rect x="186" y="104" width="140" height="300" rx="20" fill="#141416" transform="rotate(-24 256 404) translate(-18 0)"/>
+  <rect x="186" y="104" width="140" height="300" rx="20" fill="#f4f1ea" transform="rotate(24 256 404) translate(18 0)"/>
+</svg>
