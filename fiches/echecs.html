@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Analyse d&#x27;échecs, comment je l&#x27;ai fait, Pierre Dunand-Chatellet</title>
+  <title>Analyse d’échecs, comment je l’ai fait, Pierre Dunand-Chatellet</title>
   <meta name="description" content="On colle une partie d&#x27;échecs, et le moteur Stockfish note chaque coup directement dans le navigateur.">
   <meta name="author" content="Pierre Dunand-Chatellet">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#d5dff2">
   <link rel="canonical" href="https://dunandchatellet.fr/fiches/echecs.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Analyse d&#x27;échecs, comment je l&#x27;ai fait, Pierre Dunand-Chatellet">
@@ -22,34 +21,36 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../image/favicon-32.png">
   <link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
   <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css?v=20261114-1">
+  <link rel="preload" href="../fonts/Anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css?v=20261216-1">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-  <header class="conteneur entete">
+  <header class="entete theme" style="--f:#d5dff2;--e:#2b3a8f;--r:2.74;--k:.8">
     <a class="marque" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.23095081967213Q49.443 26.374 48.254 25.852Q47.065 25.330000000000002 45.325 25.330000000000002H17.311V50.85H2.8109999999999977V13.729999999999997H43.063Q47.43421951219512 13.729999999999997 51.22260975609756 14.338999999999999Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.921999999999997Q63.943000000000005 23.764 63.943000000000005 28.23Q63.943000000000005 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.22260975609756 40.874Q47.43421951219512 41.28 43.063 41.28Z"/></svg>Pierre Dunand-Chatellet</a>
     <nav aria-label="Navigation principale"><a href="../projets.html" aria-current="page">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a></nav>
   </header>
   <main id="contenu" tabindex="-1">
-    <section class="conteneur titre-page">
-      <a class="retour" href="../projets.html">Tous les projets</a>
-      <h1>Analyse d'échecs, comment je l'ai fait</h1>
-      <p>On colle une partie d'échecs, et le moteur Stockfish note chaque coup directement dans le navigateur.</p>
+    <section class="fiche-tete theme" style="--f:#d5dff2;--e:#2b3a8f;--r:2.74;--k:.8">
+      <div>
+        <a class="retour" href="../projets.html">Tous les projets</a>
+        <h1><span class="geant" aria-hidden="true">Échecs</span><span class="cache">Analyse d’échecs, </span>Comment je l’ai fait</h1>
+        <p class="intro">On colle une partie d’échecs, et le moteur Stockfish note chaque coup directement dans le navigateur.</p>
+        <div class="etiquettes"><span class="etiquette">React / TypeScript</span><span class="etiquette ia">Codé avec l’IA</span></div>
+        <div class="acces"><a class="bouton" href="../echecs/index.html">Ouvrir l’analyse</a><a class="lien code" href="https://github.com/Pierre-Dunand-Chatellet/ChessAnalyzer" rel="noreferrer">Code source</a></div>
+      </div>
+      <div class="objets"><div class="fenetre"><img src="../image/ecrans/echecs-ordi.webp?v=20261212-2" alt="Analyse d’échecs sur ordinateur" width="1440" height="900" loading="eager"></div><div class="telephone"><img src="../image/ecrans/echecs-tel.webp?v=20261212-2" alt="Analyse d’échecs sur téléphone" width="780" height="1688" loading="eager"></div></div>
     </section>
-    <section class="conteneur fiche-ecrans">
-      <div class="ecrans"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>dunandchatellet.fr/echecs/</span></div><img src="../image/ecrans/echecs-ordi.webp?v=20261212-2" alt="Analyse d&#x27;échecs sur ordinateur" width="1440" height="900" loading="eager"></div><div class="telephone"><img src="../image/ecrans/echecs-tel.webp?v=20261212-2" alt="Analyse d&#x27;échecs sur téléphone" width="780" height="1688" loading="eager"></div></div>
-      <div class="scene-texte"><div class="etiquettes"><span class="etiquette">React / TypeScript</span><span class="etiquette ia">Codé avec l&#x27;IA</span></div><div class="acces"><a class="bouton" href="../echecs/index.html">Ouvrir l'analyse</a><a class="lien" href="https://github.com/Pierre-Dunand-Chatellet/ChessAnalyzer" rel="noreferrer">Code source</a></div></div>
-    </section>
-      <section class="conteneur fiche-bloc"><h2>En bref</h2><div><p><strong>On colle une partie d'échecs, et le moteur Stockfish note chaque coup directement dans le navigateur.</strong></p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l'IA.</strong> Je ne sais pas écrire seul du React ni du TypeScript.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Le problème</h2><div><p>Je voulais revoir une partie et savoir où elle a basculé, sans créer de compte ni envoyer la partie à un serveur.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Mon rôle</h2><div><p>J'ai défini ce que l'outil devait montrer et choisi son allure de feuille de notation, au stylo bleu et à l'encre rouge. L'IA a écrit le code.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Le moteur tourne chez le visiteur.</strong> Stockfish est compilé en WebAssembly, un format que le navigateur exécute presque aussi vite qu'un programme. Il travaille à part, pour que la page ne se fige pas.</li><li><strong>La version à un seul fil de calcul.</strong> Elle est plus lente, mais elle pèse 1,7 Mo et marche sur mon hébergement sans réglage spécial du serveur.</li><li><strong>La position affichée passe en premier.</strong> Les autres sont analysées ensuite, et chaque résultat est gardé : revenir en arrière ne recalcule rien.</li><li><strong>Une partie célèbre comme test.</strong> Un contrôle automatique rejoue une partie de Paul Morphy en 33 demi-coups et vérifie que ses sacrifices sont reconnus.</li></ul></div></section>
-      <section class="conteneur fiche-bloc"><h2>Résultat</h2><div><p>Barre d'évaluation, flèche du meilleur coup, note de « Brillant » à « Gaffe », précision de chaque joueur, et des variantes qu'on essaie en déplaçant les pièces.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Limites</h2><div><p>L'analyse s'arrête à 14 demi-coups de profondeur, moins que les grands sites. « Brillant » suit une règle simple, un sacrifice qui est aussi le meilleur coup, donc il peut se tromper. Au-delà de 600 demi-coups, la partie est refusée.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Crédits</h2><div><p>Moteur <a href="https://github.com/nmrugg/stockfish.js" rel="noreferrer">Stockfish</a>, sous licence GPL v3. Règles du jeu par chess.js, échiquier par react-chessboard.</p></div></section>
-    <div class="conteneur fiche-fin"></div>
+    <div class="fiche-corps">
+      <section class="fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l’IA.</strong> Je ne sais pas écrire seul du React ni du TypeScript.</p></div></section>
+      <section class="fiche-bloc"><h2>Le problème</h2><div><p>Je voulais revoir une partie et savoir où elle a basculé, sans créer de compte ni envoyer la partie à un serveur.</p></div></section>
+      <section class="fiche-bloc"><h2>Mon rôle</h2><div><p>J’ai défini ce que l’outil devait montrer et choisi son allure de feuille de notation, au stylo bleu et à l’encre rouge.</p></div></section>
+      <section class="fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Le moteur tourne chez le visiteur.</strong> Stockfish est compilé en WebAssembly, un format que le navigateur exécute presque aussi vite qu’un programme. Il travaille à part, pour que la page ne se fige pas.</li><li><strong>La version à un seul fil de calcul.</strong> Elle est plus lente, mais elle pèse 1,7 Mo et marche sur mon hébergement sans réglage spécial du serveur.</li><li><strong>La position affichée passe en premier.</strong> Les autres sont analysées ensuite, et chaque résultat est gardé : revenir en arrière ne recalcule rien.</li><li><strong>Une partie célèbre comme test.</strong> Un contrôle automatique rejoue une partie de Paul Morphy en 33 demi-coups et vérifie que ses sacrifices sont reconnus.</li></ul></div></section>
+      <section class="fiche-bloc"><h2>Résultat</h2><div><p>Barre d’évaluation, flèche du meilleur coup, note de « Brillant » à « Gaffe », précision de chaque joueur, et des variantes qu’on essaie en déplaçant les pièces.</p></div></section>
+      <section class="fiche-bloc"><h2>Limites</h2><div><p>L’analyse s’arrête à 14 demi-coups de profondeur, moins que les grands sites. « Brillant » suit une règle simple, un sacrifice qui est aussi le meilleur coup, donc il peut se tromper. Au-delà de 600 demi-coups, la partie est refusée.</p></div></section>
+      <section class="fiche-bloc"><h2>Crédits</h2><div><p>Moteur <a href="https://github.com/nmrugg/stockfish.js" rel="noreferrer">Stockfish</a>, sous licence GPL v3. Règles du jeu par chess.js, échiquier par react-chessboard.</p></div></section>
+    </div>
   </main>
 
   <footer class="pied">
