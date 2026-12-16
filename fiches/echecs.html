@@ -37,19 +37,19 @@
         <a class="retour" href="../projets.html">Tous les projets</a>
         <h1><span class="geant" aria-hidden="true">Échecs</span><span class="cache">Analyse d’échecs, </span>Comment je l’ai fait</h1>
         <p class="intro">On colle une partie d’échecs, et le moteur Stockfish note chaque coup directement dans le navigateur.</p>
-        <div class="etiquettes"><span class="etiquette">React / TypeScript</span><span class="etiquette ia">Codé avec l’IA</span></div>
+        <div class="etiquettes"><span class="etiquette">HTML / CSS / JS</span><span class="etiquette ia">Codé avec l’IA</span></div>
         <div class="acces"><a class="bouton" href="../echecs/index.html">Ouvrir l’analyse</a><div class="liens"><a class="lien" href="https://github.com/Pierre-Dunand-Chatellet/ChessAnalyzer" rel="noreferrer">Code source</a></div></div>
       </div>
       <div class="objets"><div class="fenetre"><img src="../image/ecrans/echecs-ordi.webp?v=20261212-2" alt="Analyse d’échecs sur ordinateur" width="1440" height="900" loading="eager"></div><div class="telephone"><img src="../image/ecrans/echecs-tel.webp?v=20261212-2" alt="Analyse d’échecs sur téléphone" width="780" height="1688" loading="eager"></div></div>
     </section>
     <div class="fiche-corps">
-      <section class="fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l’IA.</strong> Je ne sais pas écrire seul du React ni du TypeScript.</p></div></section>
+      <section class="fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l’IA.</strong> La première version utilisait React et TypeScript. Je l’ai fait réécrire en HTML, CSS et JavaScript, sans étape de construction.</p></div></section>
       <section class="fiche-bloc"><h2>Le problème</h2><div><p>Je voulais revoir une partie et savoir où elle a basculé, sans créer de compte ni envoyer la partie à un serveur.</p></div></section>
       <section class="fiche-bloc"><h2>Mon rôle</h2><div><p>J’ai défini ce que l’outil devait montrer et choisi son allure de feuille de notation, au stylo bleu et à l’encre rouge.</p></div></section>
       <section class="fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Le moteur tourne chez le visiteur.</strong> Stockfish est compilé en WebAssembly, un format que le navigateur exécute presque aussi vite qu’un programme. Il travaille à part, pour que la page ne se fige pas.</li><li><strong>La version à un seul fil de calcul.</strong> Elle est plus lente, mais elle pèse 1,7 Mo et marche sur mon hébergement sans réglage spécial du serveur.</li><li><strong>La position affichée passe en premier.</strong> Les autres sont analysées ensuite, et chaque résultat est gardé : revenir en arrière ne recalcule rien.</li><li><strong>Une partie célèbre comme test.</strong> Un contrôle automatique rejoue une partie de Paul Morphy en 33 demi-coups et vérifie que ses sacrifices sont reconnus.</li></ul></div></section>
       <section class="fiche-bloc"><h2>Résultat</h2><div><p>Barre d’évaluation, flèche du meilleur coup, note de « Brillant » à « Gaffe », précision de chaque joueur, et des variantes qu’on essaie en déplaçant les pièces.</p></div></section>
       <section class="fiche-bloc"><h2>Limites</h2><div><p>L’analyse s’arrête à 14 demi-coups de profondeur, moins que les grands sites. « Brillant » suit une règle simple, un sacrifice qui est aussi le meilleur coup, donc il peut se tromper. Au-delà de 600 demi-coups, la partie est refusée.</p></div></section>
-      <section class="fiche-bloc"><h2>Crédits</h2><div><p>Moteur <a href="https://github.com/nmrugg/stockfish.js" rel="noreferrer">Stockfish</a>, sous licence GPL v3. Règles du jeu par chess.js, échiquier par react-chessboard.</p></div></section>
+      <section class="fiche-bloc"><h2>Crédits</h2><div><p>Moteur <a href="https://github.com/nmrugg/stockfish.js" rel="noreferrer">Stockfish</a>, sous licence GPL v3. Règles du jeu par chess.js, licence BSD. Pièces dessinées par Cburnett, licence BSD.</p></div></section>
     </div>
   </main>
 
