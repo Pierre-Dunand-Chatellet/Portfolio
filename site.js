@@ -45,7 +45,8 @@ function accueil() {
     });
     scene.hidden = false;
     if (!jouer || !avant) ranger();
-    for (const c of ["--f", "--e"]) plein.style.setProperty(c, scene.style.getPropertyValue(c));
+    document.body.style.setProperty("--pf", scene.style.getPropertyValue("--f"));
+    document.body.style.setProperty("--pe", scene.style.getPropertyValue("--e"));
     barre.content = scene.style.getPropertyValue("--f").trim();
     rail.scrollTo({ left: onglets[i].offsetLeft - rail.clientWidth / 2 + r.width / 2, behavior: racine.classList.contains("anime") ? "smooth" : "auto" });
     if (focus) onglets[i].focus({ preventScroll: true });
