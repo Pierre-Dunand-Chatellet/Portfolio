@@ -121,11 +121,10 @@ h1.marque span { font-weight: 500; }
 .etiquette.moi { background: var(--e); color: var(--f); border-color: var(--e); }
 
 /* Accueil : un projet par écran */
-/* --pf et --pe : couleurs du projet choisi, posées sur <body>. À propos et le pied les prennent à l'envers. */
-body:has(.plein) { background: var(--pf); }
-.plein, #contact { --f: var(--pf); --e: var(--pe); }
+/* --pf et --pe : couleurs du projet choisi, posées sur <body>. À propos les prend à l'envers. */
+body:has(.plein) { --f: var(--pf); --e: var(--pe); --filet: var(--pe); }
 #apropos { --f: var(--pe); --e: var(--pf); }
-:is(#apropos, #contact, .pied) { transition: background-color 300ms ease, color 300ms ease; }
+:is(#apropos, #contact, body:has(.plein)) { transition: background-color 300ms ease, color 300ms ease; }
 .plein { --vignette: min((100vw - 2 * var(--marge) - 9rem) / 13 * 0.8, 6.5rem); position: relative; min-height: max(100svh, 38rem); background: var(--f); color: var(--e); }
 .js .plein { height: max(100svh, 38rem); overflow: hidden; }
 .plein > .entete { position: absolute; inset: 0 0 auto; z-index: 5; transition: color 300ms ease; }
@@ -299,8 +298,11 @@ body:has(.plein) { background: var(--pf); }
 .perdu code { font-family: inherit; font-weight: 800; overflow-wrap: anywhere; }
 .perdu .acces { margin-top: var(--e6); }
 
-.pied { padding: var(--e5) var(--marge) var(--e6); background: var(--pe, #170703); color: var(--pf, #fff4ee); --e: var(--pf, #fff4ee); }
-.pied .conteneur { display: flex; flex-wrap: wrap; gap: 0 var(--e6); align-items: center; padding: 0; }
+/* Sans fond : Safari prolonge la couleur de <body> sous sa barre, une autre couleur ferait une bande. */
+.pied { padding: var(--e6) var(--marge) var(--e5); }
+.pied .conteneur { display: flex; flex-wrap: wrap; gap: 0 var(--e5); align-items: center; padding: var(--e3) 0 0; border-top: 2px solid var(--filet); }
+#contact { padding-bottom: var(--e6); }
+@media (max-width: 44rem) { .pied span { width: 100%; } }
 .pied span { margin-right: auto; padding-block: 0.625rem; }
 .pied a { padding-block: 0.625rem; }
 
