@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workbench, comment je l&#x27;ai fait, Pierre Dunand-Chatellet</title>
+  <title>Workbench, comment je l’ai fait, Pierre Dunand-Chatellet</title>
   <meta name="description" content="Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.">
   <meta name="author" content="Pierre Dunand-Chatellet">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#22b866">
   <link rel="canonical" href="https://dunandchatellet.fr/fiches/workbench.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Workbench, comment je l&#x27;ai fait, Pierre Dunand-Chatellet">
@@ -22,35 +21,37 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../image/favicon-32.png">
   <link rel="apple-touch-icon" href="../image/apple-touch-icon.png">
   <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css?v=20261114-1">
+  <link rel="preload" href="../fonts/Anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css?v=20261216-1">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-  <header class="conteneur entete">
+  <header class="entete theme" style="--f:#22b866;--e:#04150b;--r:4.51;--b:-9cqh">
     <a class="marque" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.23095081967213Q49.443 26.374 48.254 25.852Q47.065 25.330000000000002 45.325 25.330000000000002H17.311V50.85H2.8109999999999977V13.729999999999997H43.063Q47.43421951219512 13.729999999999997 51.22260975609756 14.338999999999999Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.921999999999997Q63.943000000000005 23.764 63.943000000000005 28.23Q63.943000000000005 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.22260975609756 40.874Q47.43421951219512 41.28 43.063 41.28Z"/></svg>Pierre Dunand-Chatellet</a>
     <nav aria-label="Navigation principale"><a href="../projets.html" aria-current="page">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a></nav>
   </header>
   <main id="contenu" tabindex="-1">
-    <section class="conteneur titre-page">
-      <a class="retour" href="../projets.html">Tous les projets</a>
-      <h1>Workbench, comment je l'ai fait</h1>
-      <p>Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.</p>
+    <section class="fiche-tete theme" style="--f:#22b866;--e:#04150b;--r:4.51;--b:-9cqh">
+      <div>
+        <a class="retour" href="../projets.html">Tous les projets</a>
+        <h1><span class="geant">Workbench<span class="cache">, </span></span>Comment je l’ai fait</h1>
+        <p class="intro">Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.</p>
+        <div class="etiquettes"><span class="etiquette">Rust</span><span class="etiquette ia">Codé avec l’IA</span></div>
+        <div class="acces"><a class="bouton" href="../workbench/index.html">Ouvrir Workbench</a><a class="lien telecharger" href="https://github.com/Pierre-Dunand-Chatellet/Workbench/releases/latest/download/Workbench-windows.zip">Télécharger pour Windows</a><a class="lien code" href="https://github.com/Pierre-Dunand-Chatellet/Workbench" rel="noreferrer">Code source</a></div>
+      </div>
+      <div class="objets"><div class="fenetre"><img src="../workbench/apercu.jpg" alt="L’application Workbench sous Windows" width="1568" height="749" loading="eager"></div></div>
     </section>
-    <section class="conteneur fiche-ecrans">
-      <div class="ecrans"><div class="fenetre appli"><div class="fenetre-barre"><i></i><i></i><i></i><span>Workbench, application Windows</span></div><img src="../workbench/apercu.jpg" alt="L'application Workbench sous Windows" width="1568" height="749" loading="eager"></div></div>
-      <div class="scene-texte"><div class="etiquettes"><span class="etiquette">Rust</span><span class="etiquette ia">Codé avec l&#x27;IA</span></div><div class="acces"><a class="bouton" href="../workbench/index.html">Ouvrir Workbench</a><a class="lien" href="https://github.com/Pierre-Dunand-Chatellet/Workbench/releases/latest/download/Workbench-windows.zip">Télécharger pour Windows</a><a class="lien" href="https://github.com/Pierre-Dunand-Chatellet/Workbench" rel="noreferrer">Code source</a></div></div>
-    </section>
-      <section class="conteneur fiche-bloc"><h2>En bref</h2><div><p><strong>Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.</strong></p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l'IA.</strong> La première version était en Python, le langage que je connais le mieux. La version 2 est en Rust, un langage que je ne connais pas : l'IA a écrit le code.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Le problème</h2><div><p>Je voulais une seule application pour convertir, détourer, redimensionner ou vérifier mes fichiers, sans passer par des sites en ligne.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Mon rôle</h2><div><p>J'ai dessiné l'idée et l'interface sur mon carnet, choisi les outils et le nom après des retours d'amis, et testé l'application. L'IA a écrit le code.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Ne jamais toucher aux originaux.</strong> Chaque outil écrit un nouveau fichier à côté, et l'analyse de sécurité ne supprime ni ne déplace rien.</li><li><strong>Réécrire en Rust.</strong> La version Python embarquait 164 Mo pour fonctionner. La version Rust tient en 6 Mo et démarre tout de suite. J'en ai profité pour retirer l'outil de netteté et ajouter le QR code, la découpe, les mots de passe et les empreintes.</li><li><strong>Se méfier des zip.</strong> Les chemins qui sortent du dossier sont refusés, et l'extraction s'arrête à 4 Go ou 10 000 éléments.</li></ul></div></section>
-      <section class="conteneur fiche-bloc"><h2>Un vrai bug</h2><div><p>Une photo d'iPhone (HEIC) s'annonçait en 512 × 512 pixels au lieu de 4032 × 3024. Ce format range l'image en mosaïque de petites tuiles, et l'application lisait la taille d'une seule tuile. Il a fallu lire la taille de la mosaïque entière.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Résultat</h2><div><p>Un exécutable Windows avec ffmpeg inclus, publié sur GitHub.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Limites</h2><div><p>Windows uniquement. L'exécutable n'est pas signé, Windows affiche donc un avertissement. Le détourage télécharge un modèle de 176 Mo à la première utilisation.</p></div></section>
-      <section class="conteneur fiche-bloc"><h2>Crédits</h2><div><p>ffmpeg (GPL v3), egui, u2net via ONNX Runtime, Windows Defender pour l'analyse.</p></div></section>
-    <div class="conteneur fiche-fin"></div>
+    <div class="fiche-corps">
+      <section class="fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l’IA.</strong> La première version était en Python, le langage que je connais le mieux. La version 2 est en Rust, un langage que je ne connais pas : l’IA a écrit le code.</p></div></section>
+      <section class="fiche-bloc"><h2>Le problème</h2><div><p>Je voulais une seule application pour convertir, détourer, redimensionner ou vérifier mes fichiers, sans passer par des sites en ligne.</p></div></section>
+      <section class="fiche-bloc"><h2>Mon rôle</h2><div><p>J’ai dessiné l’idée et l’interface sur mon carnet, choisi les outils et le nom après des retours d’amis, et testé l’application.</p></div></section>
+      <section class="fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Ne jamais toucher aux originaux.</strong> Chaque outil écrit un nouveau fichier à côté, et l’analyse de sécurité ne supprime ni ne déplace rien.</li><li><strong>Réécrire en Rust.</strong> La version Python embarquait 164 Mo pour fonctionner. La version Rust tient en 6 Mo et démarre tout de suite. J’en ai profité pour retirer l’outil de netteté et ajouter le QR code, la découpe, les mots de passe et les empreintes.</li><li><strong>Se méfier des zip.</strong> Les chemins qui sortent du dossier sont refusés, et l’extraction s’arrête à 4 Go ou 10 000 éléments.</li></ul></div></section>
+      <section class="fiche-bloc"><h2>Un vrai bug</h2><div><p>Une photo d’iPhone (HEIC) s’annonçait en 512 × 512 pixels au lieu de 4032 × 3024. Ce format range l’image en mosaïque de petites tuiles, et l’application lisait la taille d’une seule tuile. Il a fallu lire la taille de la mosaïque entière.</p></div></section>
+      <section class="fiche-bloc"><h2>Résultat</h2><div><p>Un exécutable Windows avec ffmpeg inclus, publié sur GitHub.</p></div></section>
+      <section class="fiche-bloc"><h2>Limites</h2><div><p>Windows uniquement. L’exécutable n’est pas signé, Windows affiche donc un avertissement. Le détourage télécharge un modèle de 176 Mo à la première utilisation.</p></div></section>
+      <section class="fiche-bloc"><h2>Crédits</h2><div><p>ffmpeg (GPL v3), egui, u2net via ONNX Runtime, Windows Defender pour l’analyse.</p></div></section>
+    </div>
   </main>
 
   <footer class="pied">
