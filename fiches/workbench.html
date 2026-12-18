@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workbench, comment je l’ai fait, Pierre Dunand-Chatellet</title>
-  <meta name="description" content="Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.">
+  <meta name="description" content="Une application Windows de 53 outils pour les PDF, les images et les vidéos : on pose un fichier, seuls les outils utiles s’affichent.">
   <meta name="author" content="Pierre Dunand-Chatellet">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#22b866">
   <link rel="canonical" href="https://dunandchatellet.fr/fiches/workbench.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Workbench, comment je l&#x27;ai fait, Pierre Dunand-Chatellet">
-  <meta property="og:description" content="Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.">
+  <meta property="og:description" content="Une application Windows de 53 outils pour les PDF, les images et les vidéos : on pose un fichier, seuls les outils utiles s’affichent.">
   <meta property="og:url" content="https://dunandchatellet.fr/fiches/workbench.html">
-  <meta property="og:image" content="https://dunandchatellet.fr/workbench/apercu.jpg">
+  <meta property="og:image" content="https://dunandchatellet.fr/workbench/apercu.jpg?v=20261218-1">
   <meta property="og:site_name" content="Pierre Dunand-Chatellet">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,21 +36,21 @@
       <div>
         <a class="retour" href="../projets.html">Tous les projets</a>
         <h1><span class="geant">Workbench<span class="cache">, </span></span>Comment je l’ai fait</h1>
-        <p class="intro">Une application Windows : on dépose un fichier ou un dossier, seuls les outils utiles restent allumés.</p>
+        <p class="intro">Une application Windows de 53 outils pour les PDF, les images et les vidéos : on pose un fichier, seuls les outils utiles s’affichent.</p>
         <div class="etiquettes"><span class="etiquette">Rust</span><span class="etiquette ia">Codé avec l’IA</span></div>
         <div class="acces"><a class="bouton" href="../workbench/index.html">Ouvrir Workbench</a><div class="liens"><a class="lien" href="https://github.com/Pierre-Dunand-Chatellet/Workbench" rel="noreferrer">Code source</a><a class="lien telecharger" href="https://github.com/Pierre-Dunand-Chatellet/Workbench/releases/latest/download/Workbench-windows.zip">Télécharger pour Windows</a></div></div>
       </div>
-      <div class="objets"><div class="fenetre"><img src="../workbench/apercu.jpg" alt="L’application Workbench sous Windows" width="1568" height="749" loading="eager"></div></div>
+      <div class="objets"><div class="fenetre"><img src="../workbench/apercu.jpg?v=20261218-1" alt="L’application Workbench sous Windows" width="1360" height="860" loading="eager"></div></div>
     </section>
     <div class="fiche-corps">
-      <section class="fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l’IA.</strong> La première version était en Python, le langage que je connais le mieux. La version 2 est en Rust, un langage que je ne connais pas : l’IA a écrit le code.</p></div></section>
-      <section class="fiche-bloc"><h2>Le problème</h2><div><p>Je voulais une seule application pour convertir, détourer, redimensionner ou vérifier mes fichiers, sans passer par des sites en ligne.</p></div></section>
-      <section class="fiche-bloc"><h2>Mon rôle</h2><div><p>J’ai dessiné l’idée et l’interface sur mon carnet, choisi les outils et le nom après des retours d’amis, et testé l’application.</p></div></section>
-      <section class="fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Ne jamais toucher aux originaux.</strong> Chaque outil écrit un nouveau fichier à côté, et l’analyse de sécurité ne supprime ni ne déplace rien.</li><li><strong>Réécrire en Rust.</strong> La version Python embarquait 164 Mo pour fonctionner. La version Rust tient en 6 Mo et démarre tout de suite. J’en ai profité pour retirer l’outil de netteté et ajouter le QR code, la découpe, les mots de passe et les empreintes.</li><li><strong>Se méfier des zip.</strong> Les chemins qui sortent du dossier sont refusés, et l’extraction s’arrête à 4 Go ou 10 000 éléments.</li></ul></div></section>
+      <section class="fiche-bloc"><h2>Auteur</h2><div><p><strong>Codé avec l’IA.</strong> La première version était en Python, le langage que je connais le mieux. Les versions 2 et 3 sont en Rust, un langage que je ne connais pas : l’IA a écrit le code.</p></div></section>
+      <section class="fiche-bloc"><h2>Le problème</h2><div><p>Je voulais une seule application pour mes PDF, mes photos et mes vidéos, sans envoyer mes fichiers sur des sites en ligne.</p></div></section>
+      <section class="fiche-bloc"><h2>Mon rôle</h2><div><p>J’ai dessiné l’idée et la première interface sur mon carnet, choisi les outils et le nom après des retours d’amis, choisi le design de la version 3 parmi trois propositions, et testé l’application.</p></div></section>
+      <section class="fiche-bloc"><h2>Décisions</h2><div><ul><li><strong>Ne jamais toucher aux originaux.</strong> Chaque outil écrit un nouveau fichier à côté, et l’analyse de sécurité ne supprime ni ne déplace rien.</li><li><strong>Réécrire en Rust.</strong> La version Python embarquait 164 Mo pour fonctionner. La version Rust tient en 6 Mo et démarre tout de suite. J’en ai profité pour retirer l’outil de netteté et ajouter le QR code, la découpe, les mots de passe et les empreintes.</li><li><strong>Tout faire sur l’ordinateur.</strong> La version 3 reprend ce que font les sites de PDF en ligne (fusionner, signer, compresser, reconnaître le texte) sans qu’un fichier quitte l’ordinateur.</li><li><strong>Un design fait pour 53 outils.</strong> Le dock de la version 2 n’en tenait que neuf. Dans «&nbsp;la table lumineuse&nbsp;», le fichier est au centre et seuls les outils utiles s’affichent à droite, avec une recherche.</li><li><strong>Se méfier des zip.</strong> Les chemins qui sortent du dossier sont refusés, et l’extraction s’arrête à 4 Go ou 10 000 éléments.</li></ul></div></section>
       <section class="fiche-bloc"><h2>Un vrai bug</h2><div><p>Une photo d’iPhone (HEIC) s’annonçait en 512 × 512 pixels au lieu de 4032 × 3024. Ce format range l’image en mosaïque de petites tuiles, et l’application lisait la taille d’une seule tuile. Il a fallu lire la taille de la mosaïque entière.</p></div></section>
-      <section class="fiche-bloc"><h2>Résultat</h2><div><p>Un exécutable Windows avec ffmpeg inclus, publié sur GitHub.</p></div></section>
-      <section class="fiche-bloc"><h2>Limites</h2><div><p>Windows uniquement. L’exécutable n’est pas signé, Windows affiche donc un avertissement. Le détourage télécharge un modèle de 176 Mo à la première utilisation.</p></div></section>
-      <section class="fiche-bloc"><h2>Crédits</h2><div><p>ffmpeg (GPL v3), egui, u2net via ONNX Runtime, Windows Defender pour l’analyse.</p></div></section>
+      <section class="fiche-bloc"><h2>Résultat</h2><div><p>Un exécutable Windows de 53 outils, avec ffmpeg, PDFium et qpdf inclus, publié sur GitHub.</p></div></section>
+      <section class="fiche-bloc"><h2>Limites</h2><div><p>Windows uniquement. L’exécutable n’est pas signé, Windows affiche donc un avertissement. Le détourage télécharge un modèle de 176 Mo à la première utilisation. Word, Excel et PowerPoint demandent OnlyOffice. Pas de PDF/A ni de signature par certificat, et le texte existant d’un PDF ne se modifie pas.</p></div></section>
+      <section class="fiche-bloc"><h2>Crédits</h2><div><p>ffmpeg (GPL v3), PDFium, qpdf, egui, u2net via ONNX Runtime, OnlyOffice pour les documents Office, l’OCR de Windows et Windows Defender.</p></div></section>
     </div>
   </main>
 

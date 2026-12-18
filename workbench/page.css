@@ -1,4 +1,4 @@
-:root{--fond:#eef0f3;--encre:#15171c;--doux:#5a5f6a;--filet:#cfd3da;--accent:#2d6cdf;--sur-accent:#fff;color-scheme:light}
+:root{--fond:#f2f5f4;--encre:#1b1e20;--doux:#565c60;--filet:#cfd5d3;--accent:#d8321c;--sur-accent:#fff;color-scheme:light}
 @font-face{font-family:"Schibsted Grotesk";src:url("../fonts/SchibstedGrotesk-latin.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Schibsted Grotesk";src:url("../fonts/SchibstedGrotesk-latin-ext.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
 *,*::before,*::after{box-sizing:border-box}*{margin:0}
@@ -27,7 +27,7 @@ section p{max-width:44rem}section p+p{margin-top:.8rem}
 .telecharger{display:grid;grid-template-columns:auto 1fr;gap:1rem 2rem;align-items:center}
 .bouton{display:inline-flex;align-items:center;min-height:3rem;padding:.75rem 1.5rem;border-radius:10px;background:var(--accent);color:var(--sur-accent);font-weight:800;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
 .bouton:active{transform:scale(.97)}
-.note{color:var(--doux);font-size:.95rem}
+.note{color:var(--doux);font-size:.95rem}.liste+.note{margin-top:1.5rem;max-width:48rem}
 ul.liste{list-style:none;padding:0;display:grid;gap:.9rem;max-width:48rem}
 figure{margin:0}figcaption{margin-top:.6rem;color:var(--doux);font-size:.95rem}
 .captures{display:grid;gap:2rem}
@@ -36,8 +36,5 @@ figure{margin:0}figcaption{margin-top:.6rem;color:var(--doux);font-size:.95rem}
 @media (max-width:40rem){.telecharger{grid-template-columns:1fr}.bouton{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.bouton:active{transform:none}}
 
-.outils li{display:flex;gap:1rem;align-items:center}
-.tuile{flex:none;width:3rem;height:3rem;border-radius:12px;display:grid;place-items:center}
-.tuile svg{width:1.75rem;height:1.75rem;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .capture{background:#fff}
 @media (max-width:40rem){.haut{gap:1rem}.haut .marque{font-size:.95rem;white-space:nowrap}.haut a:last-child{white-space:nowrap;font-size:.95rem}}
