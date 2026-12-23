@@ -7,6 +7,9 @@
   <meta name="description" content="Vrac est une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam dans une seule fenêtre (et, sous Windows, ceux d'Epic Games, GOG, Xbox et d'autres) : tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dunandchatellet.fr/vrac/">
+  <link rel="alternate" hreflang="fr" href="https://dunandchatellet.fr/vrac/">
+  <link rel="alternate" hreflang="en" href="https://dunandchatellet.fr/vrac/en/">
+  <link rel="alternate" hreflang="x-default" href="https://dunandchatellet.fr/vrac/en/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vrac, tous tes jeux Steam et Epic dans une seule fenêtre">
   <meta property="og:description" content="Une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam, et sous Windows ceux d'Epic Games, GOG, Xbox et d'autres. Tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
@@ -18,14 +21,15 @@
   <meta property="og:image:alt" content="Des pochettes de jeux en vrac autour du titre « Tous tes jeux, une seule fenêtre ».">
   <meta property="og:site_name" content="Pierre Dunand-Chatellet">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0f1012">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=20261223-1">
+  <link rel="stylesheet" href="site.css?v=20261223-3">
   <script>(()=>{let c=new URLSearchParams(location.search).get('anim');try{c=c??localStorage.getItem('anim')}catch{}document.documentElement.classList.toggle('anim',c?c==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches)})()</script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vrac","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux, macOS 11","description":"Une seule fenêtre pour lancer ses jeux Steam, et sous Windows ceux d'Epic Games, GOG, EA, Ubisoft, Battle.net, Xbox et Amazon.","downloadUrl":"https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip","installUrl":"https://dunandchatellet.fr/vrac/#avant","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Pierre Dunand-Chatellet","url":"https://dunandchatellet.fr/"}}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vrac","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux, macOS 11","description":"Une seule fenêtre pour lancer ses jeux Steam, et sous Windows ceux d'Epic Games, GOG, EA, Ubisoft, Battle.net, Xbox et Amazon.","downloadUrl":"https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip","installUrl":"https://dunandchatellet.fr/vrac/#avant","inLanguage": ["fr", "en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Pierre Dunand-Chatellet","url":"https://dunandchatellet.fr/"}}
   </script>
 </head>
 <body>
@@ -37,6 +41,7 @@
       <a class="lien-nav" href="#avant">Avant de télécharger</a>
       <a class="lien-nav" href="https://github.com/Pierre-Dunand-Chatellet/Vrac" rel="noreferrer">Code source</a>
     </nav>
+    <a class="langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
     <button class="inter" type="button" aria-pressed="false"><span>Animations</span><i></i></button>
     <a class="bouton bouton-petit" href="#telecharger">Télécharger</a>
   </header>
@@ -55,8 +60,8 @@
         <h2>Ça joue.</h2>
         <p>Tu tapes le début d'un nom, tu appuies sur Entrée, Vrac demande à Steam ou Epic de démarrer le jeu. Rien d'autre à ouvrir.</p>
         <a class="bouton" href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip" data-telechargement><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span data-libelle>Télécharger pour Windows</span></a>
-        <p class="systemes">Aussi pour <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip" data-os="windows">Windows&nbsp;(3&nbsp;Mo)</a>, <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-linux-x86_64.tar.gz" data-os="linux">Linux&nbsp;(5&nbsp;Mo)</a> et <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-macos.zip" data-os="macos">macOS&nbsp;(9&nbsp;Mo)</a>.</p>
-        <p class="petit">Gratuit, rien à installer. Windows 10 et 11, Linux, macOS 11 et plus. Application codée avec l'IA.</p>
+        <p class="systemes">Aussi pour <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip" data-os="windows">Windows&nbsp;(4&nbsp;Mo)</a>, <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-linux-x86_64.tar.gz" data-os="linux">Linux&nbsp;(5&nbsp;Mo)</a> et <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-macos.zip" data-os="macos">macOS&nbsp;(9&nbsp;Mo)</a>.</p>
+        <p class="petit">Gratuit, rien à installer. Windows 10 et 11, Linux, macOS 11 et plus. En français et en anglais. Application codée avec l'IA.</p>
         <div class="ailleurs" id="ailleurs" hidden><p data-texte></p><button class="bouton-texte" type="button" data-partage hidden>Envoyer le lien à mon PC</button></div>
       </div>
     </div></section>
@@ -112,6 +117,6 @@
     <div class="cadre"></div>
   </dialog>
 
-  <script src="site.js?v=20261223-1" defer></script>
+  <script src="site.js?v=20261223-3" defer></script>
 </body>
 </html>

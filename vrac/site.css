@@ -35,6 +35,8 @@ html:not(.anim) .chapo .si-anim{display:none}
 .logo img{width:34px;height:34px}
 .haut nav{display:flex;gap:1.4rem}
 .lien-nav{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+.langue{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:700;text-decoration:none}
+.langue:hover{text-decoration:underline}
 .inter{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 .4rem;background:none;border:0;cursor:pointer;font-weight:500}
 .inter i{width:2.3rem;height:1.3rem;border-radius:99px;background:#5b5e66;position:relative;transition:background-color .2s}
 .inter i::after{content:"";position:absolute;inset:.17rem auto auto .17rem;width:.96rem;height:.96rem;border-radius:50%;background:#fff;transition:transform .2s var(--sortie)}
@@ -336,3 +338,6 @@ html:not(.anim) .ranger.change .tas,.ranger.change .vedette,.ranger.change .list
   .ranger .sous small{font-size:calc(24*var(--u))}
   .ranger .sous span{height:calc(76*var(--u));padding:0 calc(56*var(--u));font-size:calc(28*var(--u))}
 }
+
+/* Le titre anglais a une première ligne plus longue que le français. */
+@media (max-width:720px){html[lang=en] .titre h1{font-size:13vw}}

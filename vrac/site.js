@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  // Une seule logique pour les deux pages : la langue vient de <html lang>, les images du dossier du script.
+  const EN = document.documentElement.lang === 'en', mot2 = (fr, en) => EN ? en : fr, RACINE = EN ? '../' : '';
+
   const ua = navigator.userAgent || '';
   const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
   const os = mobile ? 'mobile' : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS X/i.test(ua) ? 'macos' : /Linux|X11|CrOS/i.test(ua) ? 'linux' : 'windows';
@@ -12,14 +15,14 @@
       document.querySelectorAll('[data-telechargement]').forEach(bouton => {
         bouton.href = lien.href;
         const libelle = bouton.querySelector('[data-libelle]');
-        if (libelle) libelle.textContent = 'Télécharger pour ' + noms[os];
+        if (libelle) libelle.textContent = mot2('Télécharger pour ', 'Download for ') + noms[os];
       });
       document.querySelectorAll('.systemes').forEach(p => {
         const autres = [...p.querySelectorAll('a')].filter(a => a.dataset.os !== os);
-        p.replaceChildren('Aussi pour ');
+        p.replaceChildren(mot2('Aussi pour ', 'Also for '));
         autres.forEach((a, i) => {
           a.removeAttribute('aria-current');
-          if (i > 0) p.append(i === autres.length - 1 ? ' et ' : ', ');
+          if (i > 0) p.append(i === autres.length - 1 ? mot2(' et ', ' and ') : ', ');
           p.append(a);
         });
         p.append('.');
@@ -29,15 +32,15 @@
 
   const note = document.getElementById('ailleurs');
   if (note && mobile) {
-    note.querySelector('[data-texte]').textContent = "Tu es sur téléphone : Vrac existe pour Windows, Linux et Mac, pas pour les téléphones. Envoie-toi le lien pour le télécharger depuis ton ordinateur.";
+    note.querySelector('[data-texte]').textContent = mot2("Tu es sur téléphone : Vrac existe pour Windows, Linux et Mac, pas pour les téléphones. Envoie-toi le lien pour le télécharger depuis ton ordinateur.", "You are on a phone: Vrac runs on Windows, Linux and Mac, not on phones. Send yourself the link to download it from your computer.");
     const bouton = note.querySelector('[data-partage]');
     if (bouton) {
       bouton.hidden = false;
       bouton.addEventListener('click', async () => {
-        const donnees = { title: 'Vrac', text: 'Vrac, tous tes jeux dans une seule fenêtre (Windows, Linux, Mac)', url: location.href.split('#')[0] };
+        const donnees = { title: 'Vrac', text: mot2('Vrac, tous tes jeux dans une seule fenêtre (Windows, Linux, Mac)', 'Vrac, all your games in one window (Windows, Linux, Mac)'), url: location.href.split('#')[0] };
         try {
           if (navigator.share) await navigator.share(donnees);
-          else { await navigator.clipboard.writeText(donnees.url); bouton.textContent = 'Lien copié'; }
+          else { await navigator.clipboard.writeText(donnees.url); bouton.textContent = mot2('Lien copié', 'Link copied'); }
         } catch (e) {}
       });
     }
@@ -92,11 +95,11 @@
     ['dunerider', 'Dune Rider', '31 h'], ['deepwell', 'Deepwell', '21 h'], ['blockparty', 'Block Party', '16 h'], ['snowline', 'Snowline', '11 h'], ['pixelorchard', 'Pixel Orchard', '7 h']];
   const ic = (d, plein) => `<svg viewBox="0 0 24 24" fill="${plein ? 'currentColor' : 'none'}" stroke="${plein ? 'none' : 'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   // L'appli 2.4.1, disposition Classique.
-  const CADRE = `<div class="fen-fond" aria-hidden="true"><img src="img/lastlight-hero.webp" alt=""></div>
-<div class="fen-haut"><div class="fen-ic" aria-hidden="true"><span>${ic('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', 1)}</span><span>${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')}</span><span>${ic('<circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 3-2 1.7v2.1l2 1.7-1.7 3-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-3 2-1.7v-2.1l-2-1.7 1.7-3 2.5.9 1.9-1.1z"/>')}</span></div><div class="ong" aria-hidden="true"><b class="oui">Steam<small>11</small></b><b>Tout<small>11</small></b></div><label class="cherche">${ic('<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>')}<span class="cache">Essaie la recherche de Vrac</span><input type="text" placeholder="Rechercher" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="18"></label>
+  const CADRE = `<div class="fen-fond" aria-hidden="true"><img src="${RACINE}img/lastlight-hero.webp" alt=""></div>
+<div class="fen-haut"><div class="fen-ic" aria-hidden="true"><span>${ic('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', 1)}</span><span>${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')}</span><span>${ic('<circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 3-2 1.7v2.1l2 1.7-1.7 3-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-3 2-1.7v-2.1l-2-1.7 1.7-3 2.5.9 1.9-1.1z"/>')}</span></div><div class="ong" aria-hidden="true"><b class="oui">Steam<small>11</small></b><b>${mot2('Tout', 'All')}<small>11</small></b></div><label class="cherche">${ic('<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>')}<span class="cache">${mot2('Essaie la recherche de Vrac', 'Try the Vrac search')}</span><input type="text" placeholder="${mot2('Rechercher', 'Search')}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="18"></label>
 <div class="amis" aria-hidden="true"><i style="--c:#7ccf7c"></i><i style="--c:#c3cc75"></i><i style="--c:#cc7596"></i><i style="--c:#75b0cc"></i>+4</div><div class="fen-bt" aria-hidden="true">${ic('<path d="M3 12h18"/>')}${ic('<rect x="4" y="4" width="16" height="16" rx="2"/>')}${ic('<path d="m4 4 16 16M20 4 4 20"/>')}</div></div>
-<div class="vedette" aria-hidden="true"><p>Dernier lancé</p><img src="img/lastlight-logo.webp" alt=""><small>90 h de jeu</small><div><span>${ic('<path d="M7 4v16l13-8z"/>', 1)}Jouer</span><span>${ic('<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/>')}Favori</span></div></div>
-<p class="fen-titre"><span>Installés</span><small></small></p><div class="grille"></div><div class="lancement"><img alt=""><p><small>Lancement…</small><span></span></p></div>`;
+<div class="vedette" aria-hidden="true"><p>${mot2('Dernier lancé', 'Last played')}</p><img src="${RACINE}img/lastlight-logo.webp" alt=""><small>${mot2('90 h de jeu', '90 h played')}</small><div><span>${ic('<path d="M7 4v16l13-8z"/>', 1)}${mot2('Jouer', 'Play')}</span><span>${ic('<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/>')}${mot2('Favori', 'Favourite')}</span></div></div>
+<p class="fen-titre"><span>${mot2('Installés', 'Installed')}</span><small></small></p><div class="grille"></div><div class="lancement"><img alt=""><p><small>${mot2('Lancement…', 'Starting…')}</small><span></span></p></div>`;
   const simple = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '');
   // Même règle que l'appli : le début d'un mot du nom.
   const trouve = (nom, q) => !q || (' ' + simple(nom.replace(/[-:_.]/g, ' '))).includes(' ' + simple(q));
@@ -108,7 +111,7 @@
     const cartes = JEUX.map(([id, nom, info]) => {
       const c = document.createElement('div');
       c.className = 'carte';
-      c.innerHTML = `<img src="img/${id}.webp" alt="" width="480" height="720"><b>${nom}</b><small>${info}</small>`;
+      c.innerHTML = `<img src="${RACINE}img/${id}.webp" alt="" width="480" height="720"><b>${nom}</b><small>${info}</small>`;
       grille.append(c);
       return { c, id, nom };
     });
@@ -142,7 +145,7 @@
       titre.style.visibility = t === 1 ? 'hidden' : '';
       const q = p > .585 ? 'la' : p > .545 ? 'l' : '', R = va(part(p, .55, .64)), haut = R * m.saut;
       f.el.style.setProperty('--r', R);
-      f.mot.textContent = q ? 'Résultats' : 'Installés';
+      f.mot.textContent = q ? mot2('Résultats', 'Results') : mot2('Installés', 'Installed');
       if (f.champ.value !== q) f.champ.value = q;
       f.nombre.textContent = q ? trois.length : f.cartes.length;
       cherche.classList.toggle('actif', p > .52);
@@ -186,7 +189,7 @@
       mesure();
       if (anime()) { if (!tourne) { tourne = true; cour = lis(); requestAnimationFrame(boucle); } return; }
       f.champ.value = '';
-      f.mot.textContent = 'Installés';
+      f.mot.textContent = mot2('Installés', 'Installed');
       f.el.style.removeProperty('--r');
       f.nombre.textContent = f.cartes.length;
       cherche.classList.remove('actif');
@@ -217,7 +220,7 @@
     const range = () => {
       const m = largeur(f.grille, 6);
       f.el.style.setProperty('--r', f.champ.value ? 1 : 0);
-      f.mot.textContent = f.champ.value ? 'Résultats' : 'Installés';
+      f.mot.textContent = f.champ.value ? mot2('Résultats', 'Results') : mot2('Installés', 'Installed');
       f.grille.style.setProperty('--l', m.l + 'px');
       f.cartes.forEach(k => {
         const i = vis.indexOf(k), s = k.c.style;
@@ -233,7 +236,7 @@
       const k = vis[sel];
       if (!k) return;
       const a = f.el.getBoundingClientRect(), b = $('img', k.c).getBoundingClientRect();
-      $('img', lan).src = `img/${k.id}-hero.webp`;
+      $('img', lan).src = `${RACINE}img/${k.id}-hero.webp`;
       $('span', lan).textContent = k.nom;
       for (const [p, v] of [['--ch', b.top - a.top], ['--cd', a.right - b.right], ['--cb', a.bottom - b.bottom], ['--cg', b.left - a.left]]) lan.style.setProperty(p, Math.max(0, v) + 'px');
       ferme();
@@ -241,10 +244,10 @@
       lan.classList.add('va');
       // Comme dans l'appli : le jeu lancé devient celui qu'on voit en grand.
       const [, , h] = JEUX.find(x => x[0] === k.id), logo = $('.vedette img', f.el);
-      $('.fen-fond img', f.el).src = `img/${k.id}-hero.webp`;
-      logo.src = `img/${k.id}-logo.webp`;
+      $('.fen-fond img', f.el).src = `${RACINE}img/${k.id}-hero.webp`;
+      logo.src = `${RACINE}img/${k.id}-logo.webp`;
       logo.classList.toggle('sombre', ['fernwood', 'snowline'].includes(k.id));
-      $('.vedette small', f.el).textContent = h + ' de jeu';
+      $('.vedette small', f.el).textContent = h + mot2(' de jeu', ' played');
       retour = setTimeout(() => { ferme(); filtre(''); }, 3200);
     };
     f.champ.addEventListener('input', () => { ferme(); filtre(f.champ.value); });
@@ -259,11 +262,12 @@
     new ResizeObserver(range).observe(f.grille);
 
     const past = $('.past');
+    const COULEURS = { Violet: 'Purple', Rose: 'Pink', Rouge: 'Red', Orange: 'Orange', Ambre: 'Amber', 'Citron vert': 'Lime', Vert: 'Green', Turquoise: 'Turquoise', 'Bleu ciel': 'Sky blue', Bleu: 'Blue', Indigo: 'Indigo', Fuchsia: 'Fuchsia' };
     [['Violet', '#8b5cf6'], ['Rose', '#f43f5e'], ['Rouge', '#ef4444'], ['Orange', '#f97316'], ['Ambre', '#f59e0b'], ['Citron vert', '#84cc16'], ['Vert', '#22c55e'], ['Turquoise', '#14b8a6'], ['Bleu ciel', '#0ea5e9'], ['Bleu', '#3b82f6'], ['Indigo', '#6366f1'], ['Fuchsia', '#d946ef']].forEach(([nom, c]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.style.setProperty('--c', c);
-      b.setAttribute('aria-label', nom);
+      b.setAttribute('aria-label', EN ? COULEURS[nom] : nom);
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', () => {
         const r = b.getBoundingClientRect();
@@ -279,7 +283,7 @@
   // 3. À ta disposition : les cinq rangements de l'appli, avec les mêmes jeux.
   {
     const el = $('.ranger'), choix = $('.choix-d'), dit = $('.dit');
-    const DISPO = [['Classique', 'Le dernier jeu lancé en grand, les autres juste en dessous.'], ['Éventail', 'Tes jeux en main, comme des cartes.'], ['Scène', 'Des boîtiers debout, avec leur reflet au sol.'], ['Collage', 'Un mur de pochettes et de grandes images.'], ['Bibliothèque', 'Toute la liste, et le jeu choisi en grand.']];
+    const DISPO = EN ? [['Classic', 'The last game you played fills the window, the others sit just below.'], ['Fan', 'Your games in hand, like cards.'], ['Stage', 'Cases standing up, with their reflection on the floor.'], ['Collage', 'A wall of covers and large artwork.'], ['Library', 'The full list, and the chosen game in large.']] : [['Classique', 'Le dernier jeu lancé en grand, les autres juste en dessous.'], ['Éventail', 'Tes jeux en main, comme des cartes.'], ['Scène', 'Des boîtiers debout, avec leur reflet au sol.'], ['Collage', 'Un mur de pochettes et de grandes images.'], ['Bibliothèque', 'Toute la liste, et le jeu choisi en grand.']];
     const r = (x, y, w, h, p = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" ${p}/>`;
     const PICTOS = [
       r(2, 2, 42, 13) + [0, 1, 2, 3].map(k => r(2 + k * 11, 18, 9, 11)).join(''),
@@ -295,16 +299,16 @@
     $('.grille', el).remove();
     $('.fen-titre small', el).textContent = N;
     const tas = document.createElement('div'), liste = document.createElement('ol'), sous = document.createElement('div'), lan = $('.lancement', el);
-    tas.className = 'tas'; tas.setAttribute('role', 'group'); tas.setAttribute('aria-label', 'Jeux de la fenêtre');
+    tas.className = 'tas'; tas.setAttribute('role', 'group'); tas.setAttribute('aria-label', mot2('Jeux de la fenêtre', 'Games in the window'));
     liste.className = 'liste'; liste.setAttribute('aria-hidden', 'true');
     sous.className = 'sous'; sous.setAttribute('aria-hidden', 'true');
-    sous.innerHTML = `<div><b></b><small></small></div><span>${ic('<path d="M7 4v16l13-8z"/>', 1)}Jouer</span>`;
+    sous.innerHTML = `<div><b></b><small></small></div><span>${ic('<path d="M7 4v16l13-8z"/>', 1)}${mot2('Jouer', 'Play')}</span>`;
     el.append(liste, tas, sous);
     let d = 1, sel = 5, retour, tourne;
     jeux.forEach((j, i) => {
       j.el = document.createElement('button');
       j.el.type = 'button'; j.el.className = 'jeu'; j.el.setAttribute('aria-label', j.nom);
-      j.el.innerHTML = `<span class="face"><img src="img/${j.id}.webp" alt="" width="480" height="720" loading="lazy"><i class="reflet"><img src="img/${j.id}.webp" alt="" loading="lazy"></i><img class="paysage" src="img/${j.id}-hero.webp" alt="" loading="lazy"><img class="nom-j" src="img/${j.id}-logo.webp" alt="" loading="lazy"></span>`;
+      j.el.innerHTML = `<span class="face"><img src="${RACINE}img/${j.id}.webp" alt="" width="480" height="720" loading="lazy"><i class="reflet"><img src="${RACINE}img/${j.id}.webp" alt="" loading="lazy"></i><img class="paysage" src="${RACINE}img/${j.id}-hero.webp" alt="" loading="lazy"><img class="nom-j" src="${RACINE}img/${j.id}-logo.webp" alt="" loading="lazy"></span>`;
       j.face = j.el.firstElementChild;
       if (sombre(j.id)) $('.nom-j', j.el).style.filter = 'brightness(0) invert(.95)';
       j.el.addEventListener('click', e => { if (i === sel) lance(); else choisit(i, e.detail > 0); });
@@ -353,17 +357,17 @@
       jeux.forEach((x, k) => { x.el.classList.toggle('oui', k === i); x.li.classList.toggle('oui', k === i); x.el.tabIndex = k === i ? 0 : -1; if (k === i) x.el.setAttribute('aria-current', 'true'); else x.el.removeAttribute('aria-current'); });
       const fond = $('.fen-fond', el), img = document.createElement('img');
       if (neuf || !fond.dataset.pret) {
-        img.alt = ''; img.src = `img/${j.id}-hero.webp`; fond.append(img); fond.dataset.pret = 1;
+        img.alt = ''; img.src = `${RACINE}img/${j.id}-hero.webp`; fond.append(img); fond.dataset.pret = 1;
         clearTimeout(tourne); tourne = setTimeout(() => { while (fond.children.length > 1) fond.firstElementChild.remove(); }, 300);
-        const logo = $('.vedette img', el); logo.src = `img/${j.id}-logo.webp`; logo.classList.toggle('sombre', sombre(j.id));
-        $('.vedette small', el).textContent = j.h + ' de jeu';
-        $('b', sous).textContent = j.nom; $('small', sous).textContent = 'Steam · ' + j.h + ' de jeu';
+        const logo = $('.vedette img', el); logo.src = `${RACINE}img/${j.id}-logo.webp`; logo.classList.toggle('sombre', sombre(j.id));
+        $('.vedette small', el).textContent = j.h + mot2(' de jeu', ' played');
+        $('b', sous).textContent = j.nom; $('small', sous).textContent = 'Steam · ' + j.h + mot2(' de jeu', ' played');
       }
       montre(souris);
     }
     const dispose = (n, souris) => {
       d = n; el.dataset.d = n;
-      $('.fen-titre span', el).textContent = n === 4 ? 'Jeux' : 'Installés';
+      $('.fen-titre span', el).textContent = n === 4 ? mot2('Jeux', 'Games') : mot2('Installés', 'Installed');
       [...choix.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
       dit.textContent = DISPO[n][1];
       el.classList.remove('change'); el.offsetWidth; el.classList.add('change');
@@ -371,7 +375,7 @@
     };
     function lance() {
       const a = el.getBoundingClientRect(), b = jeux[sel].el.getBoundingClientRect();
-      $('img', lan).src = `img/${jeux[sel].id}-hero.webp`;
+      $('img', lan).src = `${RACINE}img/${jeux[sel].id}-hero.webp`;
       $('span', lan).textContent = jeux[sel].nom;
       for (const [p, v] of [['--ch', b.top - a.top], ['--cd', a.right - b.right], ['--cb', a.bottom - b.bottom], ['--cg', b.left - a.left]]) lan.style.setProperty(p, Math.max(0, v) + 'px');
       clearTimeout(retour); lan.classList.remove('va'); lan.offsetWidth; lan.classList.add('va');
