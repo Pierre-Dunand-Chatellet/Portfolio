@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vrac, tous tes jeux Steam et Epic dans une seule fenêtre</title>
-  <meta name="description" content="Vrac est une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam dans une seule fenêtre (et, sous Windows, ceux d'Epic Games, Roblox et Minecraft) : tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
+  <meta name="description" content="Vrac est une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam dans une seule fenêtre (et, sous Windows, ceux d'Epic Games, GOG, Xbox et d'autres) : tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dunandchatellet.fr/vrac/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vrac, tous tes jeux Steam et Epic dans une seule fenêtre">
-  <meta property="og:description" content="Une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam, et sous Windows ceux d'Epic Games, Roblox et Minecraft. Tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
+  <meta property="og:description" content="Une petite application pour Windows, Linux et macOS qui réunit tes jeux Steam, et sous Windows ceux d'Epic Games, GOG, Xbox et d'autres. Tu tapes le début d'un nom, tu appuies sur Entrée, le jeu démarre.">
   <meta property="og:url" content="https://dunandchatellet.fr/vrac/">
-  <meta property="og:image" content="https://dunandchatellet.fr/vrac/apercu.jpg?v=20261212-1">
+  <meta property="og:image" content="https://dunandchatellet.fr/vrac/apercu.jpg?v=20261223-1">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,10 +22,10 @@
   <meta name="theme-color" content="#0f1012">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preload" href="../fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=20261212-1">
+  <link rel="stylesheet" href="site.css?v=20261223-1">
   <script>(()=>{let c=new URLSearchParams(location.search).get('anim');try{c=c??localStorage.getItem('anim')}catch{}document.documentElement.classList.toggle('anim',c?c==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches)})()</script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vrac","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux, macOS 11","description":"Une seule fenêtre pour lancer ses jeux Steam, et sous Windows ceux d'Epic Games, Roblox et Minecraft.","downloadUrl":"https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip","installUrl":"https://dunandchatellet.fr/vrac/#installer","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Pierre Dunand-Chatellet","url":"https://dunandchatellet.fr/"}}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vrac","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux, macOS 11","description":"Une seule fenêtre pour lancer ses jeux Steam, et sous Windows ceux d'Epic Games, GOG, EA, Ubisoft, Battle.net, Xbox et Amazon.","downloadUrl":"https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip","installUrl":"https://dunandchatellet.fr/vrac/#avant","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Pierre Dunand-Chatellet","url":"https://dunandchatellet.fr/"}}
   </script>
 </head>
 <body>
@@ -34,8 +34,7 @@
   <header class="haut">
     <a class="logo" href="./" aria-label="Vrac, haut de la page"><img src="logo.svg" alt="" width="34" height="34">Vrac</a>
     <nav aria-label="Principale">
-      <a class="lien-nav" href="#installer">Installer</a>
-      <a class="lien-nav" href="#questions">Questions</a>
+      <a class="lien-nav" href="#avant">Avant de télécharger</a>
       <a class="lien-nav" href="https://github.com/Pierre-Dunand-Chatellet/Vrac" rel="noreferrer">Code source</a>
     </nav>
     <button class="inter" type="button" aria-pressed="false"><span>Animations</span><i></i></button>
@@ -46,12 +45,12 @@
     <section class="seq" aria-labelledby="titre-hero"><div class="scene">
       <div class="titre">
         <h1 id="titre-hero"><span>Tous tes jeux,</span> <span>une seule fenêtre.</span></h1>
-        <p class="chapo">Vrac réunit tes jeux Steam, et sous Windows ceux d'Epic, Roblox et Minecraft.<span class="si-anim"> Fais défiler : ils se rangent.</span></p>
+        <p class="chapo">Vrac réunit tes jeux Steam, et sous Windows ceux d'Epic, GOG, Xbox et d'autres boutiques.<span class="si-anim"> Fais défiler : ils se rangent.</span></p>
         <div class="actions"><a class="bouton" href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip" data-telechargement><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span data-libelle>Télécharger pour Windows</span></a><a class="lien-second si-anim" href="#suite">Passer l'animation</a></div>
       </div>
       <div class="fen" aria-hidden="true" inert></div>
       <div class="mots" aria-hidden="true"><p>Chaque jeu retrouve sa place.</p><p>Tu tapes le début d'un nom.</p><p>Entrée.</p></div>
-      <div class="plein"><img src="img/spider-hero.webp" width="1600" height="517" alt=""></div>
+      <div class="plein"><img src="img/turbolap-hero.webp" width="1920" height="620" alt=""></div>
       <div class="joue" id="telecharger">
         <h2>Ça joue.</h2>
         <p>Tu tapes le début d'un nom, tu appuies sur Entrée, Vrac demande à Steam ou Epic de démarrer le jeu. Rien d'autre à ouvrir.</p>
@@ -63,150 +62,49 @@
     </div></section>
 
     <section class="temps large" id="suite" aria-labelledby="t-profil">
-      <div><h2 id="t-profil">Ton temps de jeu, sans ouvrir Steam.</h2>
-      <p>Heures par jeu, jeux les plus joués, derniers lancés, place prise sur le disque : tout est lu dans les fichiers de ton PC. Epic ne garde pas le temps de jeu, seuls les jeux Steam sont comptés.</p></div>
-      <button class="zoom fenetre cap" type="button" data-zoom aria-label="Agrandir la capture de l'onglet Profil"><img src="ecrans/profil.webp?v=20261212-1" width="1000" height="680" loading="lazy" alt="L'onglet Profil : les heures de jeu, les jeux installés, les jeux les plus joués en barres et les derniers lancés."></button>
+      <div><h2 id="t-profil">Ton temps de jeu, sans rien ouvrir.</h2>
+      <p>Heures par jeu, jeux les plus joués, derniers lancés, place prise sur le disque : tout est lu dans les fichiers de ton PC. Pour les boutiques qui n'y gardent pas tes heures, Vrac chronomètre sous Windows les parties que tu lances avec lui.</p></div>
+      <button class="zoom fenetre cap" type="button" data-zoom aria-label="Agrandir la capture de l'onglet Profil"><img src="ecrans/profil.webp?v=20261223-1" width="1280" height="800" loading="lazy" alt="L'onglet Profil : les heures de jeu, les jeux installés, les jeux les plus joués en barres et les derniers lancés."></button>
     </section>
 
     <section class="couleur" aria-labelledby="t-couleur">
       <div class="large">
         <h2 id="t-couleur">À ta couleur.</h2>
-        <p>Douze couleurs, ou n'importe quelle autre avec la roue. Choisis-en une, la page suit. Cette fenêtre est une copie de l'appli : tape « ap » ou « mine » dans sa recherche.</p>
+        <p>Douze couleurs, ou n'importe quelle autre avec la roue. Choisis-en une, la page suit. Cette fenêtre est une copie de l'appli : tape « la » ou « or » dans sa recherche.</p>
         <div class="past" role="group" aria-label="Couleur de la page"></div>
       </div>
       <div class="large"><div class="fen essai"></div></div>
     </section>
 
-    <section class="epic large" aria-labelledby="t-epic">
-      <button class="zoom fenetre " type="button" data-zoom aria-label="Agrandir la capture de l'onglet Epic"><img src="ecrans/epic.webp?v=20261212-1" width="1000" height="680" loading="lazy" alt="L'onglet Epic : Fortnite et Rocket League installés, puis les jeux Epic à installer."></button>
-      <div><h2 id="t-epic">Epic Games au même endroit.</h2>
-      <p>Fortnite, Rocket League et le reste de ta bibliothèque Epic sont à côté des jeux Steam. Epic s'ouvre tout seul en arrière-plan si besoin. Cette partie marche sous Windows : Epic n'a pas de lanceur pour Linux, et je n'ai pas pu la vérifier sur Mac.</p></div>
-    </section>
-
-    <section class="conteneur bloc" id="systemes" aria-labelledby="t-os">
-      <h2 id="t-os">Aussi sur Linux et sur Mac.</h2>
-      <p class="intro">Mêmes onglets, même recherche, même profil. Ces captures viennent d'ordinateurs virtuels, avec un faux dossier Steam : les jeux et leurs pochettes sont inventés.</p>
-      <div class="duo">
-        <figure><button class="zoom fenetre " type="button" data-zoom aria-label="Agrandir la capture sous Linux"><img src="ecrans/linux.webp?v=20261212-1" width="1102" height="738" loading="lazy" alt="Vrac sous Linux : un jeu en vedette, puis les jeux installés."></button><figcaption>Linux</figcaption></figure>
-        <figure><button class="zoom fenetre " type="button" data-zoom aria-label="Agrandir la capture sous macOS"><img src="ecrans/macos.webp?v=20261212-1" width="1022" height="670" loading="lazy" alt="Vrac sous macOS : un jeu en vedette, puis les jeux installés."></button><figcaption>macOS</figcaption></figure>
+    <section class="disposition" id="disposition" aria-labelledby="t-dispo">
+      <div class="large">
+        <h2 id="t-dispo">À ta disposition.</h2>
+        <p>Les mêmes jeux, rangés de cinq façons. Choisis une disposition, puis un jeu. Dans l'appli, ça se change dans les Réglages.</p>
+        <div class="choix-d" role="group" aria-label="Disposition de la fenêtre"></div>
+        <p class="dit" aria-live="polite"></p>
       </div>
+      <div class="large"><div class="fen ranger"></div></div>
     </section>
 
-    <section class="conteneur bloc" aria-labelledby="t-aussi">
-      <h2 id="t-aussi">Et aussi</h2>
-      <dl class="liste-faits">
-        <div><dt>Tout au clavier</dt><dd>Pas besoin de cliquer dans la recherche : tu tapes directement. Les flèches choisissent une pochette, Entrée la lance, Échap efface.</dd></div>
-        <div><dt>Amis Steam</dt><dd>Leurs avatars en haut de la fenêtre, la liste au clic, la discussion Steam en un clic. Avec une clé d'API Steam (facultative) : qui est en ligne et à quoi il joue.</dd></div>
-        <div><dt>Clic droit</dt><dd>Lancer, mettre en favori, ouvrir le dossier du jeu, voir sa page dans le magasin, changer la pochette, masquer, désinstaller (Steam).</dd></div>
-        <div><dt>Trois tris</dt><dd>Par nom, par jeux récents ou par temps de jeu.</dd></div>
-        <div><dt>Tes propres jeux</dt><dd>Ajoute à la main un programme ou un raccourci (.exe, .app ou .desktop selon le système) : GOG, EA, Ubisoft, Battle.net, un jeu sans boutique.</dd></div>
-        <div><dt>Ta pochette</dt><dd>Celles de Steam et d'Epic par défaut, ou une image de ton choix pour un jeu précis.</dd></div>
-        <div><dt>Au lancement d'un jeu</dt><dd>La fenêtre reste ouverte, se réduit ou se ferme, au choix.</dd></div>
-        <div><dt>À jour tout seul</dt><dd>Il relit tes bibliothèques quand tu reviens dans la fenêtre, ou avec F5.</dd></div>
-        <div><dt>À ta façon</dt><dd>Taille des pochettes réglable, fond transparent ou opaque, animations douces, réduites ou coupées, taille de la fenêtre retenue.</dd></div>
-        <div><dt>Jeux masqués</dt><dd>Un jeu qui t'encombre disparaît de la liste, et revient avec le filtre « Masqués ».</dd></div>
-      </dl>
-    </section>
-
-    <section class="conteneur bloc" aria-labelledby="t-leger">
-      <h2 id="t-leger">Léger, et il reste chez toi.</h2>
-      <dl class="liste-faits">
-        <div><dt>Quelques Mo</dt><dd>7 Mo sous Windows, 10 Mo sous Linux, 18 Mo sous macOS (où le fichier contient les deux types de processeurs). Il ne dépend que du système : tu dézippes, tu lances, rien à installer.</dd></div>
-        <div><dt>Une demi-seconde</dt><dd>C'est le temps que prend la fenêtre à s'ouvrir sur mon PC Windows. Environ 165 Mo de mémoire, aucun processeur au repos : la plus grande part vient du pilote graphique, pas de l'application.</dd></div>
-        <div><dt>Aucun compte à créer</dt><dd>Pas de mot de passe : il lit les fichiers de Steam et d'Epic qui sont déjà sur ton PC. Une clé d'API Steam ne sert qu'à voir qui est en ligne, si tu le veux.</dd></div>
-        <div><dt>Rien ne sort du PC</dt><dd>Internet ne sert qu'à télécharger les pochettes et les avatars depuis les serveurs d'images de Steam et d'Epic, et, si tu as mis une clé, à demander à Steam qui est en ligne.</dd></div>
-        <div><dt>Il ne remplace pas Steam</dt><dd>Il leur demande de lancer le jeu, comme le ferait un raccourci du Bureau. Steam ou Epic doit pouvoir s'ouvrir.</dd></div>
-        <div><dt>Écrit en Rust</dt><dd>Avec la bibliothèque egui, dessinée en direct : pas de navigateur caché dans l'application. Le même code sert aux trois systèmes.</dd></div>
-      </dl>
-    </section>
-
-    <section class="conteneur bloc" id="installer" aria-labelledby="t-installer">
-      <h2 id="t-installer">Installer, en trois gestes.</h2>
-      <div class="faq installe"><details name="systeme" id="os-windows" open><summary>Windows</summary><ol class="etapes">
-        <li><div><strong>Télécharge le zip</strong> et dézippe-le où tu veux.</div></li>
-        <li><div><strong>Double-clique sur Vrac.exe.</strong> Il faut Steam ou Epic Games sur le PC, lancé au moins une fois.</div></li>
-        <li><div><strong>Si Windows dit « Windows a protégé votre ordinateur »</strong>, clique sur « Informations complémentaires », puis « Exécuter quand même ».</div></li>
-      </ol>
-      <p class="note">L'application n'est pas signée : un certificat de signature coûte cher. Ton antivirus peut aussi la signaler à tort, parce qu'elle lance curl et PowerShell pour télécharger les pochettes et ouvrir la boîte de choix de fichier. Pour tout enlever, supprime Vrac.exe et les deux dossiers « Vrac » dans %APPDATA% et %LOCALAPPDATA%.</p></details><details name="systeme" id="os-linux"><summary>Linux</summary><ol class="etapes">
-        <li><div><strong>Télécharge l'archive</strong> (.tar.gz) et extrais-la où tu veux.</div></li>
-        <li><div><strong>Lance « Vrac »</strong> (double-clic, ou ./Vrac dans un terminal). Il faut Steam, lancé au moins une fois.</div></li>
-        <li><div><strong>Pour l'avoir dans le menu des applications</strong>, lance ./installer.sh : il s'installe pour ton compte seulement, sans droits administrateur.</div></li>
-      </ol>
-      <p class="note">Il cherche Steam dans ~/.steam/steam, ~/.local/share/Steam, puis dans les versions Flatpak et Snap. Pour « Changer la pochette » et « Ajouter un jeu », il faut zenity ou kdialog (par exemple : sudo apt install zenity). Réglages dans ~/.config/Vrac, pochettes dans ~/.cache/Vrac.</p></details><details name="systeme" id="os-macos"><summary>macOS</summary><ol class="etapes">
-        <li><div><strong>Télécharge le zip</strong>, dézippe-le et glisse Vrac dans le dossier Applications.</div></li>
-        <li><div><strong>Au premier lancement, macOS refuse</strong> d'ouvrir une application qui n'est pas signée par Apple : fais un clic droit sur Vrac, « Ouvrir », puis « Ouvrir ».</div></li>
-        <li><div><strong>Il faut Steam</strong>, lancé au moins une fois. Ça marche sur les Mac Apple Silicon et Intel, macOS 11 ou plus récent.</div></li>
-      </ol>
-      <p class="note">Une signature Apple coûte 99 $ par an, je ne l'ai pas. Si le clic droit ne suffit pas : xattr -dr com.apple.quarantine /Applications/Vrac.app dans le Terminal. Réglages dans ~/Library/Application Support/Vrac, pochettes dans ~/Library/Caches/Vrac.</p></details></div>
-    </section>
-
-    <section class="conteneur bloc" aria-labelledby="t-limites">
-      <h2 id="t-limites">Ce qu'il ne fait pas.</h2>
-      <ul class="limites">
-        <li>Il marche sous Windows 10 et 11, Linux (processeurs x86_64) et macOS 11 ou plus récent. Pas sur téléphone.</li>
-        <li>Les versions Linux et Mac, je ne les ai essayées que sur des ordinateurs virtuels, avec un faux dossier Steam : pas avec un vrai Steam sous Linux, ni sur un vrai Mac. Si quelque chose ne marche pas chez toi, dis-le moi sur GitHub.</li>
-        <li>Epic Games, Roblox et Minecraft sont trouvés tout seuls sous Windows. Sous Mac, Roblox et Minecraft le sont s'ils sont dans Applications, mais je n'ai pas pu le vérifier. Sous Linux il n'y a pas d'onglet Epic : Epic n'y a pas de lanceur.</li>
-        <li>Epic ne garde pas le temps de jeu sur le PC : il n'y en a que pour les jeux Steam.</li>
-        <li>La liste « à installer » d'Epic vient du cache du lanceur Epic. Elle peut contenir des jeux que tu ne possèdes pas.</li>
-        <li>GOG, EA, Ubisoft et Battle.net ne sont pas détectés tout seuls : tu ajoutes leurs jeux à la main.</li>
-        <li>Sous Windows, je ne l'ai essayé que sur mon PC.</li>
-      </ul>
-    </section>
-
-    <section class="conteneur bloc" id="questions" aria-labelledby="t-questions">
-      <h2 id="t-questions">Questions.</h2>
-      <div class="faq">
-        <details>
-          <summary>J'avais Lanceur, je perds mes réglages ?</summary>
-          <p>Non. Vrac est la suite de Lanceur, sous un nouveau nom. Au premier lancement, il reprend tout seul tes favoris, tes réglages, tes pochettes et ta clé d'API. Ferme Lanceur avant, puis supprime l'ancien fichier.</p>
-        </details>
-        <details>
-          <summary>Un jeu n'apparaît pas, que faire ?</summary>
-          <p>Appuie sur F5 pour relire les bibliothèques. Steam doit avoir été lancé au moins une fois et avoir fini de démarrer. Si le jeu vient d'une autre boutique, ajoute-le avec « Ajouter un jeu » dans les Réglages.</p>
-        </details>
-        <details>
-          <summary>Pourquoi Windows ou mon antivirus s'inquiète-t-il ?</summary>
-          <p>Le fichier n'est pas signé, et Windows se méfie de tout programme qu'il ne connaît pas encore. Le code est public sur GitHub, tu peux le lire, et l'application ne fait que lire les fichiers de Steam et d'Epic et télécharger des pochettes.</p>
-        </details>
-        <details>
-          <summary>Où sont mes réglages ?</summary>
-          <p>Dans un fichier state.json : sous Windows %APPDATA%\Vrac, sous Linux ~/.config/Vrac, sous macOS ~/Library/Application Support/Vrac. Les pochettes téléchargées sont dans %LOCALAPPDATA%\Vrac\covers sous Windows, ~/.cache/Vrac/covers sous Linux et ~/Library/Caches/Vrac/covers sous macOS.</p>
-        </details>
-        <details>
-          <summary>macOS dit que l'application ne peut pas être ouverte, que faire ?</summary>
-          <p>macOS bloque toute application qui n'est pas signée par Apple. Fais un clic droit sur Vrac, « Ouvrir », puis « Ouvrir » dans la fenêtre qui s'affiche : il suffit de le faire une fois. Sinon, dans le Terminal : xattr -dr com.apple.quarantine /Applications/Vrac.app.</p>
-        </details>
-        <details>
-          <summary>Pourquoi il n'y a pas d'onglet Epic sous Linux ?</summary>
-          <p>Epic Games n'a pas de lanceur pour Linux : il n'y a donc pas de fichiers à lire. Les jeux Epic lancés par d'autres outils (Heroic, par exemple) ne sont pas encore pris en charge. Tu peux les ajouter à la main depuis les Réglages.</p>
-        </details>
-        <details>
-          <summary>Ça remplace Steam et Epic ?</summary>
-          <p>Non. Vrac lit leurs fichiers pour dresser la liste, puis leur demande de lancer le jeu. Steam ou Epic s'ouvre tout seul en arrière-plan quand le jeu en a besoin.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="conteneur bloc qui" aria-labelledby="t-qui">
-      <h2 id="t-qui">Qui l'a fait.</h2>
-      <p>Vrac est une application <strong>codée avec l'IA</strong> (Claude) : je ne programme pas en Rust. Les versions Linux et Mac sont compilées automatiquement par GitHub. Le besoin, les retours sur chaque version et les essais sur ma propre bibliothèque sont de moi. Je l'ai voulu pour ne plus ouvrir la fenêtre de chaque boutique avant de jouer.</p>
-      <p>Je m'appelle Pierre, je suis en Terminale NSI. <a href="../fiches/vrac.html">Comment je l'ai fait</a>, ou le <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac" rel="noreferrer">code source et les notes de version</a> sur GitHub.</p>
-    </section>
-
-    <section class="fin" aria-labelledby="t-fin">
-      <svg class="grand-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#ff4b1f"/><g class="g1"><rect x="186" y="104" width="140" height="300" rx="20" fill="#141416" transform="rotate(-24 256 404) translate(-18 0)"/></g><g class="g2"><rect x="186" y="104" width="140" height="300" rx="20" fill="#f4f1ea" transform="rotate(24 256 404) translate(18 0)"/></g></svg>
-      <div><h2 id="t-fin">Un petit programme.<br>Aucun compte à créer.</h2>
-      <a class="bouton" href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip" data-telechargement><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span data-libelle>Télécharger pour Windows</span></a>
-      <p class="systemes">Aussi pour <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-windows.zip" data-os="windows">Windows</a>, <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-linux-x86_64.tar.gz" data-os="linux">Linux</a> et <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/releases/latest/download/Vrac-macos.zip" data-os="macos">macOS</a>.</p>
-      <p class="petit">Gratuit. Le fichier LISEZMOI.txt de l'archive explique tout.</p></div>
-    </section>
+  <section class="pratique large" id="avant" aria-labelledby="t-avant">
+    <h2 id="t-avant">Avant de télécharger.</h2>
+    <dl>
+      <div><dt>Windows 10 et 11</dt><dd>Steam, Epic Games, GOG, EA, Ubisoft Connect, Battle.net, Xbox, Amazon Games, Roblox et Minecraft.</dd></div>
+      <div><dt>Linux et macOS</dt><dd>Les jeux Steam, et ceux que tu ajoutes à la main. Essayé seulement sur les machines de test de GitHub.</dd></div>
+      <div><dt>L’avertissement de Windows</dt><dd>Vrac n’est pas encore signé, Windows peut donc s’inquiéter au premier lancement : « Informations complémentaires », puis « Exécuter quand même ».</dd></div>
+    </dl>
+    <details><summary>Comment l’installer ?</summary><p>Il n’y a rien à installer : tu extrais l’archive et tu ouvres Vrac. Sur Mac, fais un clic droit puis « Ouvrir » la première fois. Steam ou une autre boutique doit avoir été ouvert au moins une fois.</p></details>
+    <details><summary>Est-ce qu’il envoie mes données ?</summary><p>Il ne m’envoie rien. Il contacte Steam, Epic, GOG et Microsoft pour les images, Steam pour savoir qui est en ligne, et GitHub pour les mises à jour. <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/blob/main/PRIVACY.md">La liste complète</a>.</p></details>
+    <details><summary>Un jeu n’apparaît pas ?</summary><p>Appuie sur F5 pour relire les boutiques. S’il manque toujours, ajoute-le à la main dans les Réglages, ou <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac/issues/new/choose">dis-le-moi sur GitHub</a>.</p></details>
+    <details><summary>Qui l’a fait ?</summary><p>Moi, Pierre, en Terminale NSI. Le code est écrit avec l’IA (Claude), car je ne programme pas en Rust. L’idée, les choix de design et les essais sont de moi. <a href="../fiches/vrac.html">Comment je l’ai fait</a>, ou <a href="https://github.com/Pierre-Dunand-Chatellet/Vrac">le code source</a>.</p></details>
+  </section>
   </main>
 
   <footer class="pied">
     <a class="marque-p" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M16.383 41.28V31.13H45.325Q47.065 31.13 48.254 30.579Q49.443 30.028 49.443 28.231Q49.443 26.374 48.254 25.852Q47.065 25.33 45.325 25.33H17.311V50.85H2.811V13.73H43.063Q47.434 13.73 51.223 14.339Q55.011 14.948 57.853 16.514Q60.695 18.08 62.319 20.922Q63.943 23.764 63.943 28.23Q63.943 32.696 62.319 35.306Q60.695 37.916 57.853 39.192Q55.011 40.468 51.223 40.874Q47.434 41.28 43.063 41.28Z"/></svg>Un projet de Pierre Dunand-Chatellet</a>
     <a href="../projets.html">Tous les projets</a>
     <a href="../mentions-legales.html">Mentions légales</a>
-    <p class="mention">Les noms et les pochettes des jeux appartiennent à leurs éditeurs. Vrac n'est lié ni à Valve, ni à Epic Games, ni aux studios cités.</p>
+    <p class="mention">Les jeux montrés sont inventés. Vrac n'est lié ni à Valve, ni à Epic Games, ni aux autres boutiques.</p>
   </footer>
 
   <dialog class="agrandi" id="agrandi" aria-label="Capture agrandie">
@@ -214,6 +112,6 @@
     <div class="cadre"></div>
   </dialog>
 
-  <script src="site.js?v=20261212-1" defer></script>
+  <script src="site.js?v=20261223-1" defer></script>
 </body>
 </html>

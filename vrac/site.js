@@ -7,7 +7,6 @@
   const noms = { windows: 'Windows', linux: 'Linux', macos: 'macOS' };
   if (noms[os]) {
     document.querySelectorAll('[data-os="' + os + '"]').forEach(a => a.setAttribute('aria-current', 'true'));
-    document.getElementById('os-' + os).open = true;
     const lien = document.querySelector('.systemes a[data-os="' + os + '"]');
     if (lien) {
       document.querySelectorAll('[data-telechargement]').forEach(bouton => {
@@ -89,14 +88,15 @@
   });
   reduit.addEventListener('change', () => { if (!choisi) regle(!reduit.matches); });
 
-  const JEUX = [['spider2', "Marvel's Spider-Man 2", '40 h'], ['apex', 'Apex Legends', '329 h'], ['among', 'Among Us', '14 h'], ['fortnite', 'Fortnite', 'Epic'], ['batman', 'Batman: Arkham Knight', '25 h'], ['cs2', 'Counter-Strike 2', '26 h'],
-    ['minecraft', 'Minecraft', 'Autres'], ['miles', "Marvel's Spider-Man: Miles Morales", '17 h'], ['grapples', 'Grapples Galore', '6,2 h'], ['rocket', 'Rocket League', 'Epic'], ['repo', 'R.E.P.O.', 'Steam'], ['hogwarts', 'Hogwarts Legacy', '38 h'],
-    ['spider', "Marvel's Spider-Man Remastered", '54 h'], ['roblox', 'Roblox', 'Autres'], ['mage', 'Mage Arena', 'Steam'], ['steep', 'Steep', '4,4 h'], ['watchdogs', 'Watch_Dogs 2', 'Steam'], ['split', 's.p.l.i.t', 'Steam'], ['wallpaper', 'Wallpaper Engine', '14 h'], ['geo', 'GeoGuessr', '15 min'], ['natural', 'Just Act Natural', 'Steam']];
+  const JEUX = [['lastlight', 'Last Light', '90 h'], ['orbital', 'Orbital', '72 h'], ['turbolap', 'Turbo Lap', '61 h'], ['nighttram', 'Night Tram', '55 h'], ['fernwood', 'Fernwood', '38 h'], ['ironmoor', 'Ironmoor', '35 h'],
+    ['dunerider', 'Dune Rider', '31 h'], ['deepwell', 'Deepwell', '21 h'], ['blockparty', 'Block Party', '16 h'], ['snowline', 'Snowline', '11 h'], ['pixelorchard', 'Pixel Orchard', '7 h']];
   const ic = (d, plein) => `<svg viewBox="0 0 24 24" fill="${plein ? 'currentColor' : 'none'}" stroke="${plein ? 'none' : 'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const CADRE = `<div class="fen-cote" aria-hidden="true"><span>${ic('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', 1)}</span><span>${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')}</span><span>${ic('<path d="M5 8a8 8 0 1 1-1 6M4 4v5h5"/>')}</span><span>${ic('<circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/>')}</span></div>
-<div class="fen-haut"><div class="ong" aria-hidden="true"><b>Steam<small>318</small></b><b>Epic<small>32</small></b><b>Autres<small>2</small></b><b class="oui">Tout<small>352</small></b></div><label class="cherche">${ic('<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>')}<span class="cache">Essaie la recherche de Vrac</span><input type="text" placeholder="Rechercher" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="18"></label>
-<div class="fen-bt" aria-hidden="true">${ic('<path d="M3 12h18"/>')}${ic('<rect x="4" y="4" width="16" height="16" rx="2"/>')}${ic('<path d="m4 4 16 16M20 4 4 20"/>')}</div></div>
-<p class="fen-titre">Installés<small></small></p><div class="grille"></div><div class="lancement"><img alt=""><p><small>Lancement…</small><span></span></p></div>`;
+  // L'appli 2.4.1, disposition Classique.
+  const CADRE = `<div class="fen-fond" aria-hidden="true"><img src="img/lastlight-hero.webp" alt=""></div>
+<div class="fen-haut"><div class="fen-ic" aria-hidden="true"><span>${ic('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', 1)}</span><span>${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')}</span><span>${ic('<circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 3-2 1.7v2.1l2 1.7-1.7 3-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-3 2-1.7v-2.1l-2-1.7 1.7-3 2.5.9 1.9-1.1z"/>')}</span></div><div class="ong" aria-hidden="true"><b class="oui">Steam<small>11</small></b><b>Tout<small>11</small></b></div><label class="cherche">${ic('<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>')}<span class="cache">Essaie la recherche de Vrac</span><input type="text" placeholder="Rechercher" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="18"></label>
+<div class="amis" aria-hidden="true"><i style="--c:#7ccf7c"></i><i style="--c:#c3cc75"></i><i style="--c:#cc7596"></i><i style="--c:#75b0cc"></i>+4</div><div class="fen-bt" aria-hidden="true">${ic('<path d="M3 12h18"/>')}${ic('<rect x="4" y="4" width="16" height="16" rx="2"/>')}${ic('<path d="m4 4 16 16M20 4 4 20"/>')}</div></div>
+<div class="vedette" aria-hidden="true"><p>Dernier lancé</p><img src="img/lastlight-logo.webp" alt=""><small>90 h de jeu</small><div><span>${ic('<path d="M7 4v16l13-8z"/>', 1)}Jouer</span><span>${ic('<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/>')}Favori</span></div></div>
+<p class="fen-titre"><span>Installés</span><small></small></p><div class="grille"></div><div class="lancement"><img alt=""><p><small>Lancement…</small><span></span></p></div>`;
   const simple = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '');
   // Même règle que l'appli : le début d'un mot du nom.
   const trouve = (nom, q) => !q || (' ' + simple(nom.replace(/[-:_.]/g, ' '))).includes(' ' + simple(q));
@@ -108,11 +108,11 @@
     const cartes = JEUX.map(([id, nom, info]) => {
       const c = document.createElement('div');
       c.className = 'carte';
-      c.innerHTML = `<img src="img/${id}.webp" alt="" width="300" height="450"><b>${nom}</b><small>${info}</small>`;
+      c.innerHTML = `<img src="img/${id}.webp" alt="" width="480" height="720"><b>${nom}</b><small>${info}</small>`;
       grille.append(c);
       return { c, id, nom };
     });
-    return { el, grille, cartes, champ: $('input', el), nombre: $('.fen-titre small', el) };
+    return { el, grille, cartes, champ: $('input', el), nombre: $('.fen-titre small', el), mot: $('.fen-titre span', el) };
   }
   // Place de la i-ème pochette : [x, y], et sa largeur.
   const largeur = (g, cols) => { const n = petit() ? 3 : cols, e = g.clientWidth * .017; return { n, e, l: (g.clientWidth - e * (n - 1)) / n }; };
@@ -124,12 +124,12 @@
     const borne = v => Math.min(1, Math.max(0, v)), part = (p, a, b) => borne((p - a) / (b - a)), doux = t => 1 - (1 - t) ** 3, va = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, mix = (a, b, t) => a + (b - a) * t;
     // Angle d'or : les pochettes couvrent tout l'écran sans se regrouper, et toujours au même endroit.
     const pose = f.cartes.map((k, i) => { const a = i * 2.39996 + .6, r = .3 + .72 * Math.sqrt((i + .5) / f.cartes.length); return { x: Math.cos(a) * r * .62, y: Math.sin(a) * r * .62, r: ((i * 47) % 50) - 25, ry: ((i * 31) % 60) - 30, s: .95 + ((i * 7) % 6) * .17 }; });
-    const trois = f.cartes.filter(k => trouve(k.nom, 'sp'));
+    const trois = f.cartes.filter(k => trouve(k.nom, 'la'));
     let m, L, B, cour = 0, sx = 0, sy = 0, mx = 0, my = 0, tourne = false, vu = true;
-    const mesure = () => { const a = f.grille.getBoundingClientRect(), s = $('.scene').getBoundingClientRect(); m = { ...largeur(f.grille, 8), H: f.grille.clientHeight, gx: a.left - s.left, gy: a.top - s.top, w: s.width, h: s.height };
+    const mesure = () => { const a = f.grille.getBoundingClientRect(), s = $('.scene').getBoundingClientRect(); m = { ...largeur(f.grille, 7), H: f.grille.clientHeight, saut: f.el.clientHeight && f.grille.offsetTop - (petit() ? 156 / 620 : 140 / 1296) * f.el.clientWidth, gx: a.left - s.left, gy: a.top - s.top, w: s.width, h: s.height };
       // Les pochettes sont dessinées à leur plus grande taille puis réduites : agrandies, elles seraient floues.
-      L = Math.max(m.l, m.w * .085);
-      B = anime() ? L * 1.8 : m.l;
+      L = Math.max(m.l, m.w * (petit() ? .2 : .115));
+      B = anime() ? L * 1.6 : m.l;
       f.grille.style.setProperty('--l', B + 'px');
     };
     const lis = () => borne(-seq.getBoundingClientRect().top / (seq.offsetHeight - innerHeight));
@@ -140,17 +140,19 @@
       titre.style.opacity = 1 - t;
       titre.style.transform = `scale(${1 + t * .5})`;
       titre.style.visibility = t === 1 ? 'hidden' : '';
-      const q = p > .585 ? 'sp' : p > .545 ? 's' : '';
+      const q = p > .585 ? 'la' : p > .545 ? 'l' : '', R = va(part(p, .55, .64)), haut = R * m.saut;
+      f.el.style.setProperty('--r', R);
+      f.mot.textContent = q ? 'Résultats' : 'Installés';
       if (f.champ.value !== q) f.champ.value = q;
-      f.nombre.textContent = q === 'sp' ? trois.length : f.cartes.length;
+      f.nombre.textContent = q ? trois.length : f.cartes.length;
       cherche.classList.toggle('actif', p > .52);
-      const choix = p > .69 ? trois[2] : p > .665 ? trois[1] : p > .6 ? trois[0] : null;
+      const choix = p > .675 ? trois[1] : p > .6 ? trois[0] : null;
       const gagne = va(part(p, .585, .655)), sort = part(p, .55, .6);
       f.cartes.forEach((k, i) => {
         const o = pose[i], d = i / f.cartes.length * .09, u = va(part(p, .07 + d, .31 + d)), [x1, y1] = place(m, i);
         const x0 = m.w / 2 + o.x * m.w * 1.12 - m.gx - L * o.s / 2 + (sx * 18 + Math.sin(temps / 2600 + i) * 7) * o.s;
         const y0 = m.h / 2 + o.y * m.h * 1.2 - m.gy - L * o.s * .75 + (sy * 14 + Math.cos(temps / 3100 + i * 2) * 7) * o.s;
-        let x = mix(x0, x1, u), y = mix(y0, y1, u) - Math.sin(u * Math.PI) * m.h * .05, s = mix(L * o.s, m.l, u) / B, op = y1 + m.l * 1.2 > m.H ? 1 - u : 1;
+        let x = mix(x0, x1, u), y = mix(y0, y1, u) - Math.sin(u * Math.PI) * m.h * .05, s = mix(L * o.s, m.l, u) / B, op = y1 > m.H ? 1 - borne((u - .75) * 4) : 1;
         const j = trois.indexOf(k);
         if (j >= 0) { const [a, b] = place(m, j); x = mix(x, a, gagne); y = mix(y, b, gagne); op = Math.max(op, gagne); } else { op *= 1 - sort; s *= 1 - .12 * sort; }
         k.c.style.transform = `translate(${x}px,${y}px) perspective(900px) rotateY(${o.ry * (1 - u)}deg) rotate(${o.r * (1 - u)}deg) scale(${s})`;
@@ -161,7 +163,7 @@
       const z = va(part(p, .71, .86));
       plein.style.visibility = z > 0 ? 'visible' : '';
       if (z > 0) {
-        const [a, b] = place(m, 2), X = m.gx + a, Y = m.gy + b;
+        const [a, b] = place(m, 1), X = m.gx + a, Y = m.gy + b - m.saut;
         plein.style.clipPath = `inset(${mix(Y, 0, z)}px ${mix(m.w - X - m.l, 0, z)}px ${mix(m.h - Y - m.l * 1.5, 0, z)}px ${mix(X, 0, z)}px round ${mix(10, 0, z)}px)`;
         plein.firstElementChild.style.transform = `scale(${mix(1.35, 1, z)})`;
       }
@@ -184,6 +186,8 @@
       mesure();
       if (anime()) { if (!tourne) { tourne = true; cour = lis(); requestAnimationFrame(boucle); } return; }
       f.champ.value = '';
+      f.mot.textContent = 'Installés';
+      f.el.style.removeProperty('--r');
       f.nombre.textContent = f.cartes.length;
       cherche.classList.remove('actif');
       f.el.style.removeProperty('--cadre');
@@ -212,6 +216,8 @@
     const choisit = i => { sel = i; f.cartes.forEach(k => k.c.classList.toggle('choix', k === vis[i])); };
     const range = () => {
       const m = largeur(f.grille, 6);
+      f.el.style.setProperty('--r', f.champ.value ? 1 : 0);
+      f.mot.textContent = f.champ.value ? 'Résultats' : 'Installés';
       f.grille.style.setProperty('--l', m.l + 'px');
       f.cartes.forEach(k => {
         const i = vis.indexOf(k), s = k.c.style;
@@ -233,6 +239,12 @@
       ferme();
       lan.offsetWidth;
       lan.classList.add('va');
+      // Comme dans l'appli : le jeu lancé devient celui qu'on voit en grand.
+      const [, , h] = JEUX.find(x => x[0] === k.id), logo = $('.vedette img', f.el);
+      $('.fen-fond img', f.el).src = `img/${k.id}-hero.webp`;
+      logo.src = `img/${k.id}-logo.webp`;
+      logo.classList.toggle('sombre', ['fernwood', 'snowline'].includes(k.id));
+      $('.vedette small', f.el).textContent = h + ' de jeu';
       retour = setTimeout(() => { ferme(); filtre(''); }, 3200);
     };
     f.champ.addEventListener('input', () => { ferme(); filtre(f.champ.value); });
@@ -264,8 +276,119 @@
     });
   }
 
-  // 3. Le logo se forme quand on arrive en bas.
-  const logo = $('.grand-logo');
-  logo.classList.add('attend');
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { logo.classList.replace('attend', 'vu'); o.disconnect(); } }, { threshold: .4 }).observe(logo);
+  // 3. À ta disposition : les cinq rangements de l'appli, avec les mêmes jeux.
+  {
+    const el = $('.ranger'), choix = $('.choix-d'), dit = $('.dit');
+    const DISPO = [['Classique', 'Le dernier jeu lancé en grand, les autres juste en dessous.'], ['Éventail', 'Tes jeux en main, comme des cartes.'], ['Scène', 'Des boîtiers debout, avec leur reflet au sol.'], ['Collage', 'Un mur de pochettes et de grandes images.'], ['Bibliothèque', 'Toute la liste, et le jeu choisi en grand.']];
+    const r = (x, y, w, h, p = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" ${p}/>`;
+    const PICTOS = [
+      r(2, 2, 42, 13) + [0, 1, 2, 3].map(k => r(2 + k * 11, 18, 9, 11)).join(''),
+      [-44, -22, 0, 22, 44].map(a => r(18, 8, 10, 18, `transform="rotate(${a} 23 44)"`)).join(''),
+      r(16, 5, 14, 22) + r(6, 8, 8, 16, 'opacity=".7"') + r(32, 8, 8, 16, 'opacity=".7"') + r(0, 10, 4, 12, 'opacity=".4"') + r(42, 10, 4, 12, 'opacity=".4"'),
+      r(2, 2, 24, 15) + r(28, 2, 7, 12) + r(37, 2, 7, 12) + r(2, 19, 11, 10) + r(15, 19, 11, 10) + r(28, 16, 16, 13),
+      [0, 1, 2, 3, 4].map(k => r(2, 2 + k * 5.4, 11, 3)).join('') + r(16, 2, 28, 15) + [0, 1, 2].map(k => r(16 + k * 10, 19, 8, 10)).join('')];
+    const jeux = ['lastlight', 'fernwood', 'turbolap', 'orbital', 'ironmoor', 'nighttram', 'dunerider', 'deepwell', 'blockparty', 'snowline', 'pixelorchard'].map(id => { const [, nom, h] = JEUX.find(j => j[0] === id); return { id, nom, h }; });
+    const N = jeux.length, sombre = id => ['fernwood', 'snowline'].includes(id);
+    el.innerHTML = CADRE;
+    $('.fen-haut', el).inert = true;
+    $('.cherche', el).setAttribute('aria-hidden', 'true');
+    $('.grille', el).remove();
+    $('.fen-titre small', el).textContent = N;
+    const tas = document.createElement('div'), liste = document.createElement('ol'), sous = document.createElement('div'), lan = $('.lancement', el);
+    tas.className = 'tas'; tas.setAttribute('role', 'group'); tas.setAttribute('aria-label', 'Jeux de la fenêtre');
+    liste.className = 'liste'; liste.setAttribute('aria-hidden', 'true');
+    sous.className = 'sous'; sous.setAttribute('aria-hidden', 'true');
+    sous.innerHTML = `<div><b></b><small></small></div><span>${ic('<path d="M7 4v16l13-8z"/>', 1)}Jouer</span>`;
+    el.append(liste, tas, sous);
+    let d = 1, sel = 5, retour, tourne;
+    jeux.forEach((j, i) => {
+      j.el = document.createElement('button');
+      j.el.type = 'button'; j.el.className = 'jeu'; j.el.setAttribute('aria-label', j.nom);
+      j.el.innerHTML = `<span class="face"><img src="img/${j.id}.webp" alt="" width="480" height="720" loading="lazy"><i class="reflet"><img src="img/${j.id}.webp" alt="" loading="lazy"></i><img class="paysage" src="img/${j.id}-hero.webp" alt="" loading="lazy"><img class="nom-j" src="img/${j.id}-logo.webp" alt="" loading="lazy"></span>`;
+      j.face = j.el.firstElementChild;
+      if (sombre(j.id)) $('.nom-j', j.el).style.filter = 'brightness(0) invert(.95)';
+      j.el.addEventListener('click', e => { if (i === sel) lance(); else choisit(i, e.detail > 0); });
+      tas.append(j.el);
+      j.li = document.createElement('li'); j.li.textContent = j.nom;
+      j.li.addEventListener('click', () => { if (i === sel) lance(); else choisit(i, true); });
+      liste.append(j.li);
+    });
+    // Pose de chaque pochette : centre x, y, taille w × h, rotation, bascule, plan.
+    const pose = i => {
+      const W = el.clientWidth, H = el.clientHeight, tel = petit(), u = W / (tel ? 620 : 1296), m = (tel ? 24 : 32) * u, k = i - sel;
+      if (d === 0) {
+        const n = tel ? 3 : 6, e = (tel ? 10 : 16) * u, l = (W - 2 * m - e * (n - 1)) / n, deb = Math.min(Math.max(0, sel - n + 2), N - n);
+        return { x: m + l / 2 + (i - deb) * (l + e), y: (tel ? 630 : 592) * u + l * .75, w: l, h: l * 1.5, r: 0, ry: 0, z: 1 };
+      }
+      if (d === 1) {
+        const pas = tel ? 7 : 5.4, R = (tel ? 1150 : 1280) * u, a = k * pas * Math.PI / 180, l = (tel ? 220 : 206) * u, oui = k === 0;
+        return { x: W / 2 + Math.sin(a) * R, y: (tel ? 790 : 660) * u + R - Math.cos(a) * R + (oui ? -(tel ? 165 : 175) * u : 0), w: oui ? l * 1.1 : l, h: (oui ? l * 1.1 : l) * 1.5, r: k * pas, ry: 0, z: oui ? 60 : 30 + k };
+      }
+      if (d === 2) {
+        const c = ((k + N + 5) % N) - 5, a = Math.abs(c), s = Math.sign(c), l = (tel ? 300 : 300) * u, w = a ? l * .84 : l;
+        return { x: W / 2 + s * (a ? (tel ? 300 : 318) * u + (a - 1) * (tel ? 90 : 122) * u : 0), y: (tel ? 380 : 330) * u, w, h: w * 1.5, r: 0, ry: -s * 38, z: 50 - a };
+      }
+      if (d === 3) {
+        // La choisie prend la grande place, les autres gardent leur ordre.
+        const q = i === sel ? 0 : i < sel ? i + 1 : i, n = tel ? 3 : 6, e = (tel ? 10 : 13) * u, l = (W - 2 * m - e * (n - 1)) / n, y0 = (tel ? 156 : 146) * u;
+        const [cx, cy, cw, ch] = (tel ? [[0, 0, 3, 1], [0, 1, 1, 1], [1, 1, 1, 1], [2, 1, 1, 1], [0, 2, 2, 1], [2, 2, 1, 1], [0, 3, 1, 1], [1, 3, 1, 1], [2, 3, 1, 1], [0, 4, 2, 1], [2, 4, 1, 1]]
+          : [[0, 0, 3, 2], [3, 0, 1, 1], [4, 0, 1, 1], [3, 1, 2, 1], [5, 0, 1, 1], [5, 1, 1, 1], [0, 2, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1], [3, 2, 2, 1], [5, 2, 1, 1]])[q];
+        const w = cw * l + (cw - 1) * e, h = ch * l * 1.5 + (ch - 1) * e;
+        return { x: m + cx * (l + e) + w / 2, y: y0 + cy * (l * 1.5 + e) + h / 2, w, h, r: 0, ry: 0, z: 1, gros: cw > 1 };
+      }
+      const rang = (tel ? 47 : 42) * u, c = (tel ? 34 : 28) * u;
+      return { x: (tel ? 24 : 18) * u + c / 2 + 6 * u, y: (tel ? 400 : 140) * u + rang * (i + .5), w: c, h: c, r: 0, ry: 0, z: 1 };
+    };
+    const range = () => jeux.forEach((j, i) => {
+      const p = pose(i), s = j.el.style;
+      s.width = p.w + 'px'; s.height = p.h + 'px'; s.zIndex = p.z;
+      s.transform = `translate(${p.x - p.w / 2}px,${p.y - p.h / 2}px) rotate(${p.r}deg)`;
+      j.face.style.transform = `perspective(1100px) rotateY(${p.ry}deg)`;
+      j.el.classList.toggle('gros', !!p.gros); j.el.classList.toggle('un', d === 3 && i === sel);
+    });
+    // Au clavier, rien ne bouge : la fenêtre passe directement à son nouvel état.
+    const montre = souris => { el.classList.toggle('net', !souris); range(); if (!souris) { el.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('net'))); } };
+    function choisit(i, souris) {
+      const j = jeux[i], neuf = i !== sel; sel = i;
+      jeux.forEach((x, k) => { x.el.classList.toggle('oui', k === i); x.li.classList.toggle('oui', k === i); x.el.tabIndex = k === i ? 0 : -1; if (k === i) x.el.setAttribute('aria-current', 'true'); else x.el.removeAttribute('aria-current'); });
+      const fond = $('.fen-fond', el), img = document.createElement('img');
+      if (neuf || !fond.dataset.pret) {
+        img.alt = ''; img.src = `img/${j.id}-hero.webp`; fond.append(img); fond.dataset.pret = 1;
+        clearTimeout(tourne); tourne = setTimeout(() => { while (fond.children.length > 1) fond.firstElementChild.remove(); }, 300);
+        const logo = $('.vedette img', el); logo.src = `img/${j.id}-logo.webp`; logo.classList.toggle('sombre', sombre(j.id));
+        $('.vedette small', el).textContent = j.h + ' de jeu';
+        $('b', sous).textContent = j.nom; $('small', sous).textContent = 'Steam · ' + j.h + ' de jeu';
+      }
+      montre(souris);
+    }
+    const dispose = (n, souris) => {
+      d = n; el.dataset.d = n;
+      $('.fen-titre span', el).textContent = n === 4 ? 'Jeux' : 'Installés';
+      [...choix.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+      dit.textContent = DISPO[n][1];
+      el.classList.remove('change'); el.offsetWidth; el.classList.add('change');
+      montre(souris);
+    };
+    function lance() {
+      const a = el.getBoundingClientRect(), b = jeux[sel].el.getBoundingClientRect();
+      $('img', lan).src = `img/${jeux[sel].id}-hero.webp`;
+      $('span', lan).textContent = jeux[sel].nom;
+      for (const [p, v] of [['--ch', b.top - a.top], ['--cd', a.right - b.right], ['--cb', a.bottom - b.bottom], ['--cg', b.left - a.left]]) lan.style.setProperty(p, Math.max(0, v) + 'px');
+      clearTimeout(retour); lan.classList.remove('va'); lan.offsetWidth; lan.classList.add('va');
+      retour = setTimeout(() => lan.classList.remove('va'), 2600);
+    }
+    lan.addEventListener('click', () => { clearTimeout(retour); lan.classList.remove('va'); });
+    for (const b of [$('.vedette div span', el), $('span', sous)]) b.addEventListener('click', lance);
+    tas.addEventListener('keydown', e => {
+      const pas = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!pas) return;
+      e.preventDefault(); choisit((sel + pas + N) % N, false); jeux[sel].el.focus({ preventScroll: true });
+    });
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = d < 3 ? e.touches[0].clientX : null; }, { passive: true });
+    el.addEventListener('touchend', e => { if (x0 === null) return; const x = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(x) > 40) choisit((sel + (x < 0 ? 1 : -1) + N) % N, true); }, { passive: true });
+    DISPO.forEach(([nom], i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<svg viewBox="0 0 46 31" fill="currentColor" aria-hidden="true">${PICTOS[i]}</svg>${nom}`; b.addEventListener('click', e => dispose(i, e.detail > 0)); choix.append(b); });
+    dispose(d, false); choisit(sel, false);
+    new ResizeObserver(() => montre(false)).observe(el);
+  }
 })();
